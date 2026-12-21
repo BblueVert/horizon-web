@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Archivo:wght@500;800;900&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#333;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.cv{width:1000px;height:1250px;position:relative;overflow:hidden;flex:none}
+.tag{position:absolute;left:64px;top:60px;font:700 26px/1 'Plus Jakarta Sans';letter-spacing:.16em;text-transform:uppercase}
+/* 01 Floremané */
+#fm{background:#45092a}
+#fm .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+#fm:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(69,9,37,0) 38%,rgba(69,9,37,.82) 66%,#45092a 86%)}
+#fm .logo{position:absolute;z-index:2;left:50%;bottom:92px;width:600px;transform:translateX(-50%)}
+#fm .tag{z-index:2;font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-size:40px;letter-spacing:.02em;text-transform:none;color:#fff;top:56px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+/* 02 Fitt */
+#ft{background:radial-gradient(120% 80% at 85% 70%,#0d5a43 0%,#063126 38%,#00100D 75%)}
+#ft .logo{position:absolute;left:64px;top:76px;width:250px}
+#ft h2{position:absolute;left:64px;top:240px;width:820px;font:800 88px/1.02 'Plus Jakarta Sans';letter-spacing:-.03em;color:#fff}
+#ft h2 em{font-style:normal;color:#2CC295}
+#ft .ph{position:absolute;right:-50px;bottom:-470px;width:580px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+#ft .pie{position:absolute;left:64px;bottom:70px;font:700 26px/1.35 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:#9AB5AE}
+#ft .pie b{display:block;color:#2CC295}
+/* 03 HORIZON */
+#hz{background:radial-gradient(90% 55% at 70% 108%,#F2690C 0%,#d9466b 30%,rgba(90,47,140,0) 62%),linear-gradient(160deg,#1E1744 0%,#34276E 48%,#5A2F8C 100%)}
+#hz .logo{position:absolute;left:64px;top:80px;width:520px}
+#hz h2{position:absolute;left:64px;top:230px;width:700px;font:800 96px/1 'Plus Jakarta Sans';letter-spacing:-.035em;color:#fff}
+#hz h2 em{font-style:normal;background:linear-gradient(90deg,#ff9a4d,#ff6f91 60%,#e2a8ff);-webkit-background-clip:text;color:transparent}
+#hz .ph{position:absolute;right:-50px;bottom:-500px;width:580px;filter:drop-shadow(0 40px 70px rgba(10,5,40,.6))}
+#hz .pie{position:absolute;left:64px;bottom:70px;font:700 26px/1.35 'Plus Jakarta Sans';letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+/* 04 Mesa Cero */
+#mc{background:radial-gradient(80% 60% at 75% 85%,#5c1a10 0%,#241610 45%,#1A1210 80%)}
+#mc .word{position:absolute;left:58px;top:70px;font:800 150px/.86 'Archivo';letter-spacing:-.03em;color:#E5402C;text-transform:lowercase}
+#mc h2{position:absolute;left:64px;top:420px;width:820px;font:500 46px/1.18 'Archivo';color:#f6ede6}
+#mc h2 b{font-weight:800}
+#mc .ph{position:absolute;right:-70px;bottom:-440px;width:580px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+#mc .pie{position:absolute;left:64px;bottom:70px;font:800 26px/1.35 'Archivo';letter-spacing:.14em;text-transform:uppercase;color:#E5402C}
+#mc .pie span{display:block;color:#b8a49a}
+</style></head><body>
+<div class="cv" id="fm"><img class="foto" src="fm-foto.webp"><img class="logo" src="fm-logo.png"></div>
+<div class="cv" id="ft"><img class="logo" src="fitt-logo.png"><h2>Las 3 semanas<br>que deciden<br><em>si te quedas</em><br>en el gym.</h2><img class="ph" src="ph-fitt.png"></div>
+<div class="cv" id="hz"><img class="logo" src="hz-logo.svg"><h2>Crecimiento digital para <em>PyMEs.</em></h2><img class="ph" src="ph-hz.png"></div>
+<div class="cv" id="mc"><p class="word">mesa<br>cero</p><h2>Pedidos de <b>todos los canales</b>,<br>en un solo panel.</h2><img class="ph" src="ph-mc.png"></div>
+</body></html>
