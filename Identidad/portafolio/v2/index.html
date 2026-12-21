@@ -215,6 +215,26 @@ section{padding:clamp(72px,10vw,128px) 0}
 @media(min-width:860px){.ck figure:last-child{aspect-ratio:auto}}
 .ck img{object-position:top}
 
+/* Fitt: la app en celulares reales */
+.app-stage{margin:0 0 48px;padding:clamp(22px,4vw,44px) 0 0;border-top:1px solid var(--line);
+  background:radial-gradient(60% 70% at 50% 40%,rgba(44,194,149,.10),transparent 70%)}
+.app-phones{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,62vw);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;margin:0 -4px;scrollbar-width:thin}
+.ap{margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ap img{display:block;width:100%;height:auto;filter:drop-shadow(-10px 26px 30px rgba(0,0,0,.6))}
+.ap figcaption{text-align:center;color:var(--mute);font-size:13px;max-width:26ch;line-height:1.4}
+.ap figcaption b{display:block;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.phone3d.flat{width:100%;perspective:1100px}
+@media(max-width:859px){.ap-main{order:-1}}
+.phone3d.flat img{transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+@media(min-width:860px){
+  .app-phones{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;align-items:end;gap:clamp(14px,2.4vw,36px);padding-bottom:0}
+  .ap-main img{transform-origin:50% 100%}
+}
+.app-cta{display:grid;gap:20px;margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.app-cta h3{margin:0 0 6px;font-family:var(--fd);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1;text-transform:uppercase}
+.app-cta p{margin:0;color:var(--mute);font-size:15px;max-width:60ch}
+@media(min-width:860px){.app-cta{grid-template-columns:1fr auto;align-items:center}}
+@media(max-width:599px){.app-cta .ctas{flex-direction:column}.app-cta .btn{justify-content:center}}
 /* Mesa Cero */
 .mc{display:grid;gap:28px}
 @media(min-width:860px){.mc{grid-template-columns:1fr 1fr;align-items:center;gap:56px}}
@@ -374,7 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <div class="picks">
       <a class="pick rv" href="#floremane"><figure><img src="img/v2/fm-galeria-sesion-01.webp" alt="" loading="lazy"></figure><div class="meta"><span class="n">01</span><div><h3>Floremané</h3><small>Identidad · Dirección de arte</small></div><span class="arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></div></a>
-      <a class="pick rv" href="#fitt"><figure><img src="img/sel/f-carrusel-mitos.jpg" alt="" loading="lazy"></figure><div class="meta"><span class="n">02</span><div><h3>Fitt</h3><small>Proyecto de título · Campaña</small></div><span class="arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></div></a>
+      <a class="pick rv" href="#fitt"><figure><img src="img/fitt/card-app.webp" alt="" loading="lazy" width="800" height="1000"></figure><div class="meta"><span class="n">02</span><div><h3>Fitt</h3><small>App · Producto · Campaña</small></div><span class="arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></div></a>
       <a class="pick rv" href="#horizon"><figure><img src="img/horizon-movil.webp" alt="" loading="lazy" style="object-position:top"></figure><div class="meta"><span class="n">03</span><div><h3>HORIZON</h3><small>Marca propia · Web · Editorial</small></div><span class="arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></div></a>
       <a class="pick rv" href="#mesacero"><figure><img src="img/mesacero-chat.webp" alt="" loading="lazy" width="800" height="1000"></figure><div class="meta"><span class="n">04</span><div><h3>Mesa Cero</h3><small>Agente IA · Conversación</small></div><span class="arrow"><svg aria-hidden="true"><use href="#arr"/></svg></span></div></a>
     </div>
@@ -447,19 +467,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div>
         <span class="case-n" aria-hidden="true">02</span>
         <h2 id="h-fitt">Fitt</h2>
-        <p class="bajada">Una app para que los gimnasios no pierdan socios en silencio. De la entrevista a la campaña.</p>
+        <p class="bajada">Una app para que los gimnasios no pierdan socios en silencio. La diseñé y la construí: de la entrevista en terreno al prototipo funcionando y su campaña.</p>
       </div>
       <dl class="ficha">
         <div><dt>Caso</dt><dd>VitalFit, gimnasio de Rancagua con más de 2.000 socios</dd></div>
         <div><dt>Rol</dt><dd>Todo el proyecto: investigación, marca, producto y campaña (proyecto de título, INACAP)</dd></div>
-        <div><dt>Hoy</dt><dd>Prototipo en línea en <a href="https://fitt-v3.vercel.app">fitt-v3.vercel.app</a> y campaña cerrada</dd></div>
+        <div><dt>Hoy</dt><dd>Prototipo navegable en línea (<a href="https://fitt-v3.vercel.app/socio/index.html" target="_blank" rel="noopener">app del socio</a> · <a href="https://fitt-v3.vercel.app/" target="_blank" rel="noopener">sistema completo</a>) y campaña cerrada</dd></div>
       </dl>
+    </div>
+    <div class="app-stage rv">
+      <div class="app-phones">
+        <figure class="ap"><img src="img/fitt/app-progreso.webp" width="558" height="1269" loading="lazy" alt="Pantalla Mi progreso: visitas por semana, minutos registrados y lo que trabajaste este mes"><figcaption><b>Mi progreso</b>Se llena solo con lo que el gimnasio ya registra</figcaption></figure>
+        <figure class="ap ap-main phone3d flat" data-tilt><img src="img/fitt/app-inicio.webp" width="589" height="1202" loading="lazy" alt="Pantalla de inicio de la app Fitt: marcar la llegada, ver una rutina corta y la semana del socio"><figcaption><b>Inicio</b>Marca tu llegada y retoma sin culpa</figcaption></figure>
+        <figure class="ap"><img src="img/fitt/app-maquina.webp" width="558" height="1269" loading="lazy" alt="Ficha de la prensa de piernas que se abre al escanear el QR: cómo ajustarla y la secuencia ilustrada"><figcaption><b>Ficha QR</b>Escaneas la máquina y te enseña a usarla</figcaption></figure>
+        <figure class="ap"><img src="img/fitt/app-mensajes.webp" width="589" height="1202" loading="lazy" alt="Mensajes del gimnasio al socio: refuerzos de racha y un mensaje cuando deja de ir"><figcaption><b>Mensajes</b>El gimnasio te escribe en el momento justo</figcaption></figure>
+      </div>
+      <div class="app-cta">
+        <div><h3>La app, funcionando</h3><p>PWA con modo piloto sobre Supabase: app del socio, fichas QR en cada máquina, mensajes al socio y las pantallas de recepción y del gimnasio, conectadas entre sí. El link abre la versión demo, con datos ficticios.</p></div>
+        <div class="ctas">
+          <a class="btn red" href="https://fitt-v3.vercel.app/socio/index.html" target="_blank" rel="noopener">Abrir la app <svg aria-hidden="true"><use href="#arr"/></svg></a>
+          <a class="btn" href="https://fitt-v3.vercel.app/" target="_blank" rel="noopener">Ver el sistema completo <svg aria-hidden="true"><use href="#arr"/></svg></a>
+        </div>
+      </div>
     </div>
     <div class="relato rv">
       <div><h4>Terreno</h4><p>Tres rondas con <strong>14 personas</strong>: socios, recepción y dueño. <strong>12 de 12 socios</strong> nunca recibieron un mensaje del gimnasio.</p></div>
       <div><h4>Insight</h4><p>"El que llega motivado y se va en silencio": socios nuevos, solos y con miedo a lesionarse. Nace Fitt: <strong>tu primer día acompañado</strong>.</p></div>
       <div><h4>Campaña</h4><p>Cuatro semanas y <strong>más de 270 piezas</strong>: carruseles, reels, historias, afiches y fichas con QR en cada máquina.</p></div>
     </div>
+    <div class="cap rv"><h3>La campaña de lanzamiento</h3><p>Cuatro semanas en Instagram para presentar Fitt a los socios de VitalFit.</p></div>
     <div class="g ft-a rv">
       <div class="phone"><img src="img/sel/f-perfil.jpg" alt="Perfil de Instagram de Fitt al cierre de la campaña" loading="lazy"></div>
       <div class="g ft-car" role="group" aria-label="Carrusel de mitos de Fitt">
@@ -478,7 +514,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <figure><img src="img/sel/f-reel.jpg" alt="Portada de reel: las 3 semanas que deciden si te quedas" loading="lazy"><figcaption>Reel</figcaption></figure>
       <figure><img src="img/sel/f-app.jpg" alt="Pantalla de inicio de la app Fitt" loading="lazy" style="object-position:top"><figcaption>App</figcaption></figure>
     </div>
-    <div class="tags rv"><span>Investigación</span><span>Marca</span><span>Figma</span><span>Plan de medios</span><span>Contenido</span><span>PWA</span></div>
+    <div class="tags rv"><span>Investigación</span><span>UX/UI</span><span>App (PWA)</span><span>Marca</span><span>Figma</span><span>Supabase</span><span>Plan de medios</span><span>Contenido</span></div>
   </div>
 </section>
 
