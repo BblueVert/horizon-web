@@ -227,6 +227,12 @@ section{padding:clamp(72px,10vw,128px) 0}
 .msg.c{margin-left:auto;background:#2a1a18;border-bottom-right-radius:4px}
 .msg.a{background:#1c1818;border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg small{display:block;font-size:10px;color:var(--dim);margin-top:4px;letter-spacing:.06em}
+/* celular real en 3D (gira con el mouse o el dedo) */
+.phone3d{margin:0;justify-self:center;width:min(78vw,340px);perspective:1100px}
+.phone3d img{display:block;width:100%;height:auto;transform:rotateY(var(--ry,-16deg)) rotateX(var(--rx,6deg));transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(-18px 34px 40px rgba(0,0,0,.65)) drop-shadow(0 0 60px rgba(227,38,28,.18))}
+.phone3d.live img{transition:transform .12s linear}
+@media(prefers-reduced-motion:reduce){.phone3d img{transition:none}}
 .big3{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px}
 .big3 b{font-family:var(--fd);font-weight:400;font-size:84px;line-height:.85;color:var(--red2)}
 .big3 span{color:var(--mute);font-size:15px;max-width:22ch}
@@ -519,13 +525,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div><h4>Marca</h4><p>La plataforma toma la identidad de cada local: colores, logo y carta propios. <strong>Hoy lo usa un restaurante de Rancagua a diario.</strong></p></div>
         </div>
       </div>
-      <div class="chat rv" role="img" aria-label="Ejemplo de conversación con el agente de pedidos">
-        <header><i>M</i><div><b>Pedidos · restaurante</b><small>en línea</small></div></header>
-        <p class="msg c">Hola! ¿Qué tienen de almuerzo hoy?<small>13:02</small></p>
-        <p class="msg a">¡Hola! Hoy hay menú del día con cazuela o pollo arvejado, más postre. ¿Te anoto alguno?<small>13:02</small></p>
-        <p class="msg c">Una cazuela para llevar porfa<small>13:03</small></p>
-        <p class="msg a">Listo, una cazuela para llevar. ¿A qué nombre lo dejo?<small>13:03</small></p>
-      </div>
+      <figure class="phone3d rv" data-tilt>
+        <img src="img/mesacero-celular.webp" width="589" height="1202" loading="lazy"
+          alt="Celular con una conversación del agente de pedidos: el cliente pregunta qué hay de almuerzo, el agente ofrece el menú del día y anota una cazuela para llevar.">
+      </figure>
     </div>
   </div>
 </section>
@@ -667,6 +670,15 @@ document.body.classList.remove('no-js');
   else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});}
   var v=document.querySelector('video');
   if(v&&!rm&&'IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4}).observe(v);}
+  if(!rm){document.querySelectorAll('[data-tilt]').forEach(function(f){
+    var img=f.querySelector('img');
+    function mv(e){var r=f.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+      var x=(p.clientX-r.left)/r.width-.5,y=(p.clientY-r.top)/r.height-.5;
+      f.classList.add('live');img.style.setProperty('--ry',(x*34).toFixed(1)+'deg');img.style.setProperty('--rx',(-y*20).toFixed(1)+'deg');}
+    function out(){f.classList.remove('live');img.style.removeProperty('--ry');img.style.removeProperty('--rx');}
+    f.addEventListener('pointermove',mv);f.addEventListener('pointerleave',out);
+    f.addEventListener('touchmove',mv,{passive:true});f.addEventListener('touchend',out);
+  });}
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     if(!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=t},1600)});
   })});

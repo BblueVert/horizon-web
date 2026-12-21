@@ -1,0 +1,13 @@
+{
+  "tamano": [
+    589,
+    1202
+  ],
+  "pantalla": {
+    "x": 34,
+    "y": 33,
+    "ancho": 522,
+    "alto": 1131
+  },
+  "proporcion_interfaz": "9:19.5 aprox. (diseña la interfaz a 1080x2340 o 390x844)"
+}
