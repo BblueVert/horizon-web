@@ -78,7 +78,9 @@ Manejar el Instagram de HORIZON desde OPS: preparar y publicar contenido, respon
 Versión para leer: https://claude.ai/artifact/ErKoWAm32xGYPLafdpfhGr (privada).
 
 - **Presupuesto:** $100.000 CLP al mes, a nivel de campaña (CBO). Falta confirmar si incluye IVA.
-- **Estructura inicial:** 1 campaña, 1 grupo, 3 anuncios. El segundo grupo entra cuando el primero funcione.
+- **Estructura inicial:** 1 campaña, 1 conjunto, 12 anuncios distintos (4 personas × 3 ángulos). Segunda ronda: hasta 20. Con $100.000 se lee por persona y ángulo, no por anuncio.
+- **Personas, lenguaje y método de mensajes:** https://claude.ai/artifact/NsV3WHTNzryZ12w9EtC5e4 (privado, por validar con 5 dueños reales antes de producir).
+- **Producción:** Benja graba lo de confianza (cámara, local); ChatGPT o Gemini generan escenas e imágenes. Nunca clientes, testimonios ni resultados generados con IA.
 - **Destino:** página del sitio que muestra el sistema. El anuncio no ofrece el diagnóstico: eso lo hace la página.
 - **Optimización:** visitas a la página. Meta propuesta: 2 diagnósticos al mes.
 - **Techo:** $140.000 por diagnóstico ($490.000 / 3,5 diagnósticos por cierre, supuesto sin validar).
