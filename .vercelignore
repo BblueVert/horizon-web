@@ -14,3 +14,8 @@ CLAUDE.md
 .claude-plugin
 plugins
 scripts
+# Documentos y código internos: no se publican
+ESTRATEGIA
+OPS/*.md
+/*.sql
+/server.js
