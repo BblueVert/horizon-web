@@ -1,5 +1,5 @@
 # PRD: módulo Instagram en OPS
-> Versión 1.0 · 26 diciembre 2026 · Estado: aprobado por Benja. Arquitectura: `HORIZON-INSTAGRAM-ARQUITECTURA.md`.
+> Versión 1.1 · 26 diciembre 2026 · Estado: v1.0 aprobada por Benja; la sección 11 (Meta Ads) está por validar. Arquitectura: `HORIZON-INSTAGRAM-ARQUITECTURA.md`.
 
 ## 1. Objetivo
 Manejar el Instagram de HORIZON desde OPS: preparar y publicar contenido, responder comentarios, ver el rendimiento de cada pieza y saber cuál termina en un lead o un diagnóstico agendado.
@@ -45,7 +45,7 @@ Manejar el Instagram de HORIZON desde OPS: preparar y publicar contenido, respon
 ## 6. Fuera de alcance de la v1
 - Seguir, dar like o comentar en cuentas ajenas, y mensajes masivos en frío.
 - Agente que conversa solo por DM.
-- Anuncios pagados, TikTok y Facebook.
+- TikTok y publicaciones orgánicas en Facebook. Los anuncios pagados se tratan en la sección 11.
 - Edición de video dentro de OPS.
 - Venderlo a clientes: exige la revisión de Meta.
 
@@ -73,6 +73,20 @@ Manejar el Instagram de HORIZON desde OPS: preparar y publicar contenido, respon
 ## 10. Supuestos por confirmar
 - La cuenta es `@horizon.webs` y es profesional.
 - n8n está disponible en línea para las tareas programadas.
+
+## 11. Meta Ads (por validar)
+Versión para leer: https://claude.ai/artifact/ErKoWAm32xGYPLafdpfhGr (privada).
+
+- **Presupuesto:** $100.000 CLP al mes, a nivel de campaña (CBO). Falta confirmar si incluye IVA.
+- **Estructura inicial:** 1 campaña, 1 grupo, 3 anuncios. El segundo grupo entra cuando el primero funcione.
+- **Destino:** página del sitio que muestra el sistema. El anuncio no ofrece el diagnóstico: eso lo hace la página.
+- **Optimización:** visitas a la página. Meta propuesta: 2 diagnósticos al mes.
+- **Techo:** $140.000 por diagnóstico ($490.000 / 3,5 diagnósticos por cierre, supuesto sin validar).
+- **Bucle:** ciclos de 4 semanas (lanzar, medir, decidir, documentar). Un solo cambio por vez.
+- **Documentos de Axis:** M2MF define el público, Paradigmas los ángulos, Aceleradora la oferta, One-Pager el proceso y Estructura de Contenido el calendario. Cada ciclo les devuelve lo aprendido.
+- **Requisitos antes de gastar:** píxel de Meta (con CSP en `vercel.json` y `server.js`), conservar el anuncio de origen hasta `/agendar` (hoy solo se guarda si llega como `?source=`), página de privacidad y límite de gasto en la cuenta.
+- **Humano en el loop:** crear campañas, activarlas y cambiar presupuesto siempre lo aprueba Benja.
+- **Orden:** la medición y el primer ciclo van después del entregable 1; el gasto de anuncios en OPS, al final.
 
 ## Fuentes
 1. https://developers.facebook.com/documentation/instagram-platform/overview.md
