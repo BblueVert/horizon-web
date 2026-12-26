@@ -1,5 +1,5 @@
 # PRD: módulo Instagram en OPS
-> Versión 0.1 · 26 diciembre 2026 · Estado: por validar por Benja. Nada construido todavía.
+> Versión 1.0 · 26 diciembre 2026 · Estado: aprobado por Benja. Arquitectura: `HORIZON-INSTAGRAM-ARQUITECTURA.md`.
 
 ## 1. Objetivo
 Manejar el Instagram de HORIZON desde OPS: preparar y publicar contenido, responder comentarios, ver el rendimiento de cada pieza y saber cuál termina en un lead o un diagnóstico agendado.
