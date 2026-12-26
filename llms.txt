@@ -6,13 +6,10 @@ HORIZON no vende solo páginas web: arma el sistema completo que capta, atiende 
 
 ## Servicios y precios (CLP, + boleta de honorarios)
 
-- [Plan 01 · Presencia Digital](https://horizonweb.cl/plan-01): página web profesional, Google Business, WhatsApp y chatbot básico. Implementación $490.000, 3–4 semanas. Soporte mensual desde $120.000.
-- [Plan 02 · Ecosistema Digital](https://horizonweb.cl/plan-02): web más sistema de reservas, tienda o caja, CRM y dashboard. Implementación $990.000, 4–5 semanas. Soporte mensual desde $200.000.
-- [Plan 03 · Sistema con IA](https://horizonweb.cl/plan-03): todo el Plan 02 más agente de IA, automatizaciones con n8n y Meta Ads. Implementación $1.990.000, 5–6 semanas. Soporte mensual desde $350.000.
-- [Plan 04 · Agente IA Personalizado](https://horizonweb.cl/plan-04): empleado virtual 24/7 en WhatsApp, Instagram y web, solo o sumado a otro plan. Implementación desde $1.490.000, 2–3 semanas. Soporte mensual $290.000.
-- [Todos los servicios](https://horizonweb.cl/servicios)
+- [Pack Esencial](https://horizonweb.cl/terreno/esencial): página web, Google Business, agente de IA en WhatsApp que responde y agenda, y panel. Implementación $290.000, 2–3 semanas. Mensualidad $99.000 desde el mes 2.
+- [Pack Pro](https://horizonweb.cl/terreno/pro): todo lo del Esencial más seguimiento, recordatorios, reactivación de clientes, historial y tablero de resultados. Implementación $490.000, 3–4 semanas. Mensualidad $199.000 desde el mes 2. El seguimiento y la reactivación se activan por etapas, con fecha en la propuesta.
 
-El primer mes de soporte va incluido; después es mes a mes, sin permanencia.
+El primer mes va incluido, los meses 2 y 3 se pagan y después es mes a mes. Los proyectos más grandes se cotizan después del diagnóstico.
 
 ## Qué diferencia a HORIZON
 
@@ -23,7 +20,7 @@ El primer mes de soporte va incluido; después es mes a mes, sin permanencia.
 
 ## Casos
 
-- [VitalKine](https://vitalkine.com): kinesiología a domicilio en Rancagua. Sitio a medida con reservas propias y SEO local (Plan 02).
+- [VitalKine](https://vitalkine.com): kinesiología a domicilio en Rancagua. Sitio a medida con reservas propias y SEO local.
 - [Floremané](https://floremane.cl): identidad, packaging y e-commerce editorial de carteras de cuero italiano (HORIZON × GO).
 - [VitalFit](https://vitalfit-landing-alpha.vercel.app): landing de gimnasio en Rancagua.
 

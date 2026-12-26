@@ -2,14 +2,11 @@
   "redirects": [
     { "source": "/demo/cafe-boutique", "destination": "/demo/pasteleria-cafe", "permanent": false },
     { "source": "/crm", "destination": "/ops/pipeline", "permanent": true },
-    { "source": "/plan-05", "destination": "/servicios", "permanent": true }
+    { "source": "/plan-:n(0[1-5])", "destination": "/#planes", "permanent": false },
+    { "source": "/servicios", "destination": "/#planes", "permanent": false }
   ],
   "rewrites": [
     { "source": "/", "destination": "/Pages/HORIZON_Landing_2026.html" },
-    { "source": "/plan-01", "destination": "/Pages/plan-01.html" },
-    { "source": "/plan-02", "destination": "/Pages/plan-02.html" },
-    { "source": "/plan-03", "destination": "/Pages/plan-03.html" },
-    { "source": "/plan-04", "destination": "/Pages/plan-04.html" },
     { "source": "/terreno", "destination": "/Pages/terreno/index.html" },
     { "source": "/terreno/esencial", "destination": "/Pages/terreno/esencial.html" },
     { "source": "/terreno/pro", "destination": "/Pages/terreno/pro.html" },
@@ -17,7 +14,6 @@
     { "source": "/visita", "destination": "/Pages/visita/index.html" },
     { "source": "/visita/:slug/panel", "destination": "/Pages/visita/panel.html" },
     { "source": "/visita/:slug", "destination": "/Pages/visita/index.html" },
-    { "source": "/servicios", "destination": "/Pages/servicios.html" },
     { "source": "/recursos", "destination": "/Pages/recursos/index.html" },
     { "source": "/recursos/:path*", "destination": "/Pages/recursos/index.html" },
     { "source": "/reunion", "destination": "/Pages/reunion/index.html" },

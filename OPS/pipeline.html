@@ -193,6 +193,8 @@ textarea.lm-input{resize:vertical;min-height:70px;line-height:1.5;}
           <label class="lm-lbl">Plan de interés</label>
           <select class="lm-input" id="lf-plan">
       <option value="">Sin definir</option>
+      <option value="terreno-esencial">Pack Esencial ($290.000)</option>
+      <option value="terreno-pro">Pack Pro ($490.000)</option>
       <option value="plan01">Plan 01 — Presencia Digital ($490.000)</option>
       <option value="plan02">Plan 02 — Ecosistema Digital ($990.000)</option>
       <option value="plan04">Plan 03 — Sistema con IA ($1.990.000)</option>
@@ -262,7 +264,7 @@ textarea.lm-input{resize:vertical;min-height:70px;line-height:1.5;}
 <script src="/OPS/shared/ops-auth.js"></script>
 <script src="/OPS/shared/ops-nav.js"></script>
 <script>
-const PLANS={plan01:{label:'Presencia Digital',preciof:490000},plan02:{label:'Ecosistema Digital',preciof:990000},plan03:{label:'Negocio Activo (plan anterior)',preciof:null},plan04:{label:'Sistema con IA',preciof:1990000},plan05:{label:'Agente IA Personalizado',preciof:1490000}};
+const PLANS={'terreno-esencial':{label:'Pack Esencial',preciof:290000},'terreno-pro':{label:'Pack Pro',preciof:490000},plan01:{label:'Presencia Digital',preciof:490000},plan02:{label:'Ecosistema Digital',preciof:990000},plan03:{label:'Negocio Activo (plan anterior)',preciof:null},plan04:{label:'Sistema con IA',preciof:1990000},plan05:{label:'Agente IA Personalizado',preciof:1490000}};
 
 // Etapas completas para el stage mover
 const ALL_STAGES=[

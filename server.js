@@ -117,15 +117,10 @@ app.use(express.static(path.join(__dirname)));
 // ── URL rewrites (mirrors vercel.json) ───────────────────────────────────────
 const rewrites = {
   '/':                '/Pages/HORIZON_Landing_2026.html',
-  '/plan-01':         '/Pages/plan-01.html',
-  '/plan-02':         '/Pages/plan-02.html',
-  '/plan-03':         '/Pages/plan-03.html',
-  '/plan-04':         '/Pages/plan-04.html',
   '/terreno':         '/Pages/terreno/index.html',
   '/terreno/esencial': '/Pages/terreno/esencial.html',
   '/terreno/pro':     '/Pages/terreno/pro.html',
   '/terreno/radiografia': '/Pages/terreno/radiografia.html',
-  '/servicios':       '/Pages/servicios.html',
   '/recursos':        '/Pages/recursos/index.html',
   // /crm redirige al pipeline unificado en OPS
   '/reunion':         '/Pages/reunion/index.html',
@@ -143,7 +138,8 @@ Object.entries(rewrites).forEach(([from, to]) => {
 app.get('/crm', (_req, res) => res.redirect(301, '/ops/pipeline'));
 app.get('/demo/cafe-boutique', (_req, res) => res.redirect(302, '/demo/pasteleria-cafe')); // demo genérica
 app.get('/demo/:slug', (_req, res) => res.sendFile(path.join(__dirname, 'Pages/demo/index.html'))); // web de cada demo (plantilla única)
-app.get('/plan-05', (_req, res) => res.redirect(301, '/servicios'));
+// Los 4 planes anteriores y /servicios llevan a los dos packs (temporal: las páginas siguen en Pages/)
+app.get(['/plan-01', '/plan-02', '/plan-03', '/plan-04', '/plan-05', '/servicios'], (_req, res) => res.redirect(302, '/#planes'));
 
 // Recursos: /recursos/<slug> y /recursos/r/<token> los resuelve la misma página
 app.get('/recursos/*', (_req, res) => res.sendFile(path.join(__dirname, 'Pages/recursos/index.html')));

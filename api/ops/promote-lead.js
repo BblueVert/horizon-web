@@ -3,6 +3,9 @@
 const { sanitize, httpsRequest, rateLimit, getIp, uid, opsAuth } = require('../shared');
 
 const MILESTONES_BASE = {
+  // Mismos hitos que HITOS_TERRENO en api/leads.js
+  'terreno-esencial': ['Kickoff e insumos','Web y Google Business','Agente IA y panel','Pruebas y entrega'],
+  'terreno-pro': ['Kickoff e insumos','Web y Google Business','Agente IA y panel','Seguimiento, recordatorios y tablero','Pruebas y entrega'],
   plan01: ['Diagnóstico y diseño','Desarrollo y contenido','Deploy y entrega'],
   plan02: ['Diagnóstico y arquitectura','Desarrollo core','Integraciones','Deploy y entrega'],
   plan03: ['Auditoría del negocio','Infraestructura digital','Automatizaciones','Campañas activas','Entrega y handoff'],

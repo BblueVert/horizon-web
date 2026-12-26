@@ -31,7 +31,20 @@
 
 ## 2. Los productos, uno por uno
 
-### HORIZON Agencia — 4 planes
+### HORIZON Agencia — 2 packs (vigente desde el 26 de diciembre de 2026)
+Oferta única del sitio, `/agendar`, terreno y OPS, hasta tener cinco clientes con el sistema funcionando:
+
+| Pack | Qué hace | Implementación | Plazo | Mensualidad (desde el mes 2) |
+|---|---|---|---|---|
+| Esencial | Contesta y agenda: web, Google Business, agente IA en WhatsApp y panel | $290.000 CLP | 2–3 semanas | $99.000 |
+| Pro | Contesta, agenda y hace volver: Esencial + seguimiento, recordatorios, reactivación, historial y tablero | $490.000 CLP | 3–4 semanas | $199.000 |
+
+- Mes 1 incluido, meses 2 y 3 obligatorios, después mes a mes. El agente no se vende solo.
+- **Pro:** el seguimiento a quien no agendó y la reactivación no están construidos en este repo; se venden con fecha de entrega en la propuesta.
+- Claves de plan en leads: `terreno-esencial` y `terreno-pro`.
+- `/plan-01` a `/plan-05` y `/servicios` redirigen (temporal) a `/#planes`.
+
+### Planes anteriores (referencia, fuera de la vista desde el 26 de diciembre de 2026)
 El producto principal, vendido a cualquier PyME de servicio (ver `HORIZON-BUYER-PERSONA.md`, Persona A) o a un restaurante bajo el pitch Mesa Cero (Persona B). Detalle funcional completo en `HORIZON-PRD-EL-SISTEMA.md`. Estructura de pricing vigente (octubre 2026, igual a la landing `Pages/HORIZON_Landing_2026.html#planes` y a `/plan-01` … `/plan-04`):
 
 | Plan | Qué es | Implementación | Plazo | Soporte mensual (desde el mes 2) |

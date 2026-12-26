@@ -182,14 +182,14 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
 
         <div class="frame">
           <small>Inversión de un sistema HORIZON</small>
-          <strong>Desde $490.000 <span>CLP + boleta · pago único</span></strong>
+          <strong>Desde $290.000 <span>CLP + boleta · más $99.000/mes desde el mes 2</span></strong>
           <ul>
             <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Diseño y construcción</li>
             <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Google y WhatsApp</li>
-            <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Automatizaciones</li>
+            <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Agente que responde y agenda</li>
             <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Instalación presencial</li>
-            <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>1er mes de soporte</li>
-            <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Sin permanencia</li>
+            <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Primer mes incluido</li>
+            <li><svg class="ico"><use href="/shared/hz-sprite.svg#i-check"/></svg>Mes a mes desde el mes 4</li>
           </ul>
         </div>
 
@@ -272,13 +272,16 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
           </div>
           <div class="field"><label for="email">Email <small>(ahí llega la invitación)</small></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
           <div class="field">
-            <label for="planSel">Plan de interés <small>(opcional)</small></label>
+            <label for="planSel">Pack de interés <small>(opcional)</small></label>
             <select id="planSel" name="plan">
               <option value="">Aún no sé, primero el diagnóstico</option>
-              <option value="plan01">Plan 01 · Presencia Digital</option>
-              <option value="plan02">Plan 02 · Ecosistema Digital</option>
-              <option value="plan04">Plan 03 · Sistema con IA</option>
-              <option value="plan05">Plan 04 · Agente IA Personalizado</option>
+              <option value="terreno-esencial">Pack Esencial · Contesta y agenda</option>
+              <option value="terreno-pro">Pack Pro · Contesta, agenda y hace volver</option>
+              <!-- Planes anteriores: ocultos, solo para links de propuestas ya enviadas (?plan=…) -->
+              <option value="plan01" hidden>Plan 01 · Presencia Digital</option>
+              <option value="plan02" hidden>Plan 02 · Ecosistema Digital</option>
+              <option value="plan04" hidden>Plan 03 · Sistema con IA</option>
+              <option value="plan05" hidden>Plan 04 · Agente IA Personalizado</option>
             </select>
           </div>
           <div class="field"><label for="contexto">¿Qué te gustaría resolver? <small>(opcional)</small></label><textarea id="contexto" name="contexto" maxlength="1000" placeholder="Ej: me escriben de noche y no alcanzo a responder"></textarea></div>
@@ -421,7 +424,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
     show(stepCal);
   } else if (qp.get('interes')) {
     // Viene de la página de un plan: preselecciona el plan, pero igual pasa por las preguntas
-    var opt = $('planSel').querySelector('option[value="' + qp.get('interes').replace(/[^a-z0-9]/gi, '') + '"]');
+    var opt = $('planSel').querySelector('option[value="' + qp.get('interes').replace(/[^a-z0-9-]/gi, '') + '"]');
     if (opt) $('planSel').value = opt.value;
   }
 

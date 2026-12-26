@@ -262,7 +262,7 @@ a { color: inherit; }
 .step .meta { display: inline-block; margin-top: 14px; font: 500 11.5px var(--mono); color: var(--ink2); background: var(--bg2); border: 1px solid var(--line); padding: 5px 10px; border-radius: 99px; }
 
 /* ── Planes ─────────────────────────────────── */
-.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .plan { --pc: #F2690C; --pt: #FFE2CC; position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 32px 24px 28px; display: flex; flex-direction: column; text-decoration: none; transition: transform .3s, box-shadow .3s, border-color .3s; }
 .plan::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--pc); }
 .plan.c2 { --pc: #E0483F; --pt: #FFDCD6; } .plan.c3 { --pc: #C4467A; --pt: #FFDDE5; } .plan.c4 { --pc: #7B3FA0; --pt: #ECE3FF; }
@@ -446,10 +446,8 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
     "@type": "OfferCatalog",
     "name": "Inversión — Sistema Digital HORIZON",
     "itemListElement": [
-      { "@type": "Offer", "name": "Plan 01 — Presencia Digital", "description": "Página web profesional, ficha de Google, WhatsApp Business y chatbot básico. Tu negocio visible y contactable las 24 horas. Desde $490.000 CLP.", "price": "490000", "priceCurrency": "CLP" },
-      { "@type": "Offer", "name": "Plan 02 — Ecosistema Digital", "description": "Web + sistema a medida: reservas, tienda o caja, CRM con dashboard y chatbot completo. Todo tu negocio ordenado y conectado. $990.000 CLP.", "price": "990000", "priceCurrency": "CLP" },
-      { "@type": "Offer", "name": "Plan 03 — Sistema con IA", "description": "Sistema de IA personalizado: ecosistema completo, agente IA integrado, automatizaciones y campañas Meta Ads gestionadas. $1.990.000 CLP.", "price": "1990000", "priceCurrency": "CLP" },
-      { "@type": "Offer", "name": "Plan 04 — Agente IA Personalizado", "description": "Agente IA entrenado con la información real de tu negocio: atiende WhatsApp, Instagram y web, agenda y vende 24/7. Desde $1.490.000 CLP.", "price": "1490000", "priceCurrency": "CLP" }
+      { "@type": "Offer", "name": "Pack Esencial", "description": "Página web, Google Business, agente IA en WhatsApp que responde y agenda, y panel. $290.000 CLP de implementación y $99.000 CLP al mes desde el mes 2.", "price": "290000", "priceCurrency": "CLP" },
+      { "@type": "Offer", "name": "Pack Pro", "description": "Todo lo del Esencial más seguimiento, recordatorios, reactivación de clientes, historial y tablero de resultados. $490.000 CLP de implementación y $199.000 CLP al mes desde el mes 2.", "price": "490000", "priceCurrency": "CLP" }
     ]
   }
 }
@@ -532,7 +530,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
       </div>
       <div class="trust" data-intro>
         <span><svg class="ico"><use href="#i-check"/></svg>Diagnóstico gratis de 30 min</span>
-        <span><svg class="ico"><use href="#i-check"/></svg>Sin permanencia</span>
+        <span><svg class="ico"><use href="#i-check"/></svg>Primer mes incluido</span>
         <span><svg class="ico"><use href="#i-check"/></svg>Instalación presencial</span>
       </div>
     </div>
@@ -688,46 +686,30 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <section class="sec" id="planes">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow" data-reveal>La inversión</span><h2 class="h2" data-reveal>Cuatro planes según <span class="g">la etapa de tu negocio.</span></h2></div>
-      <p class="lead" data-reveal>Pago único de implementación y soporte mensual opcional desde el segundo mes. Sin permanencia.</p>
+      <div><span class="eyebrow" data-reveal>La inversión</span><h2 class="h2" data-reveal>Un sistema, <span class="g">dos niveles.</span></h2></div>
+      <p class="lead" data-reveal>Pago único de implementación y mensualidad desde el mes 2. El primer mes va incluido, los meses 2 y 3 se pagan y después sigues mes a mes.</p>
     </div>
-    <p class="swipe-hint">Desliza para ver los 4 planes →</p>
+    <p class="swipe-hint">Desliza para ver los 2 packs →</p>
     <div class="plans" id="plansRail" data-stagger>
-      <a class="plan c1" href="/plan-01">
-        <span class="badge"><svg class="ico"><use href="#i-web"/></svg></span>
-        <span class="tag">Plan 01</span><h3>Presencia Digital</h3>
-        <p class="desc">Tu página web profesional, conectada a Google y WhatsApp. Que te encuentren, te entiendan y te escriban.</p>
-        <p class="price">$490.000</p><p class="terms">CLP + boleta · 3–4 semanas<br>Soporte desde $120.000/mes</p>
-        <ul><li><svg class="ico"><use href="#i-check"/></svg>Sitio web profesional + Google Business</li><li><svg class="ico"><use href="#i-check"/></svg>WhatsApp Business y chatbot básico 24/7</li><li><svg class="ico"><use href="#i-check"/></svg>Formulario y registro automático de contactos</li></ul>
-        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="plan c2" href="/plan-02">
-        <span class="badge"><svg class="ico"><use href="#i-layers"/></svg></span>
-        <span class="tag">Plan 02</span><h3>Ecosistema Digital</h3>
-        <p class="desc">Web + sistema para ordenar toda la información: reservas o tienda, CRM y métricas. Todo conversa entre sí.</p>
-        <p class="price">$990.000</p><p class="terms">CLP + boleta · 4–5 semanas<br>Soporte desde $200.000/mes</p>
-        <ul><li><svg class="ico"><use href="#i-check"/></svg>Todo lo del Plan 01</li><li><svg class="ico"><use href="#i-check"/></svg>Reservas, tienda o caja + inventario</li><li><svg class="ico"><use href="#i-check"/></svg>CRM + dashboard y chatbot completo</li></ul>
-        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="plan c3" href="/plan-03">
-        <span class="badge"><svg class="ico"><use href="#i-spark"/></svg></span>
-        <span class="tag">Plan 03</span><h3>Sistema con IA</h3>
-        <p class="desc">El sistema de IA personalizado que capta, responde, vende y registra sin que tengas que estar en cada paso.</p>
-        <p class="price">$1.990.000</p><p class="terms">CLP + boleta · 5–6 semanas<br>Soporte desde $350.000/mes</p>
-        <ul><li><svg class="ico"><use href="#i-check"/></svg>Todo lo del Plan 02 + agente IA integrado</li><li><svg class="ico"><use href="#i-check"/></svg>Automatizaciones n8n y campañas Meta Ads</li><li><svg class="ico"><use href="#i-check"/></svg>Auditoría completa y GEO con monitoreo</li></ul>
-        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="plan c4" href="/plan-04">
+      <a class="plan c1" href="/terreno/esencial">
         <span class="badge"><svg class="ico"><use href="#i-agent"/></svg></span>
-        <span class="tag">Plan 04</span><h3>Agente IA Personalizado</h3>
-        <p class="desc">Un empleado virtual 24/7 entrenado con tu negocio: responde, agenda y vende en tus canales.</p>
-        <p class="price"><small>Desde </small>$1.490.000</p><p class="terms">CLP + boleta · 2–3 semanas<br>Soporte desde $290.000/mes</p>
-        <ul><li><svg class="ico"><use href="#i-check"/></svg>Atiende WhatsApp, Instagram y web</li><li><svg class="ico"><use href="#i-check"/></svg>Agenda, responde objeciones y vende</li><li><svg class="ico"><use href="#i-check"/></svg>Disponible solo o sumado a otro plan</li></ul>
+        <span class="tag">Pack Esencial</span><h3>Contesta y agenda</h3>
+        <p class="desc">Ninguna consulta sin respuesta, y la hora queda agendada aunque estés atendiendo.</p>
+        <p class="price">$290.000</p><p class="terms">CLP + boleta · 2–3 semanas<br>$99.000/mes desde el mes 2</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Página web + Google Business</li><li><svg class="ico"><use href="#i-check"/></svg>Agente IA en WhatsApp: responde 24/7 y agenda</li><li><svg class="ico"><use href="#i-check"/></svg>Panel con cada consulta, hora y pedido</li></ul>
+        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="plan c4" href="/terreno/pro">
+        <span class="badge"><svg class="ico"><use href="#i-spark"/></svg></span>
+        <span class="tag">Pack Pro</span><h3>Contesta, agenda y hace volver</h3>
+        <p class="desc">Además, el sistema recuerda las horas y sigue a quien preguntó y no agendó.</p>
+        <p class="price">$490.000</p><p class="terms">CLP + boleta · 3–4 semanas<br>$199.000/mes desde el mes 2</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Todo lo del Esencial</li><li><svg class="ico"><use href="#i-check"/></svg>Seguimiento, recordatorios y reactivación de clientes</li><li><svg class="ico"><use href="#i-check"/></svg>Historial de cada cliente y tablero de resultados</li></ul>
         <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
-    <div class="dots" data-rail="plansRail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-    <p class="plans-note" data-reveal><svg class="ico"><use href="#i-gift"/></svg><span>Precios en CLP + boleta de honorarios. El primer mes de soporte va incluido en todos los planes. <strong>Programa Fundadores:</strong> mismo precio, segundo mes de soporte sin costo y valor del soporte congelado por 12 meses. <a href="/servicios">Ver todos los servicios</a></span></p>
+    <div class="dots" data-rail="plansRail" aria-hidden="true"><i class="on"></i><i></i></div>
+    <p class="plans-note" data-reveal><svg class="ico"><use href="#i-gift"/></svg><span>Precios en CLP + boleta de honorarios. En el Pro, el seguimiento y la reactivación se activan por etapas: la fecha queda escrita en tu propuesta. <strong>Programa Fundadores:</strong> mismo precio, segundo mes sin costo y mensualidad congelada por 12 meses. ¿Necesitas algo más grande? Lo cotizamos después del diagnóstico.</span></p>
   </div>
 </section>
 
@@ -742,8 +724,8 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
       <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
       <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-ear"/></svg></span><span class="num">01</span><h3>Diagnóstico gratuito</h3><p>30 minutos para entender tu negocio real: qué está trabado, qué necesita y dónde está la oportunidad. Sin presentaciones ni presión.</p><span class="meta">30 min · Sin compromiso</span></div>
       <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-blueprint"/></svg></span><span class="num">02</span><h3>Blueprint del sistema</h3><p>Diseñamos la arquitectura completa: qué construimos, en qué orden, con qué herramientas y por qué.</p><span class="meta">3–5 días hábiles</span></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-build"/></svg></span><span class="num">03</span><h3>Construcción</h3><p>Diseño, desarrollo, integraciones y pruebas. Ves el avance, y el sistema se entrega funcionando, no como promesa.</p><span class="meta">2–6 semanas según plan</span></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="num">04</span><h3>Activación y soporte</h3><p>Lo instalo en persona y sale en vivo. El primer mes de soporte va incluido; después sigue mes a mes, sin permanencia.</p><span class="meta">Soporte desde el mes 2</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-build"/></svg></span><span class="num">03</span><h3>Construcción</h3><p>Diseño, desarrollo, integraciones y pruebas. Ves el avance, y el sistema se entrega funcionando, no como promesa.</p><span class="meta">2–4 semanas según pack</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="num">04</span><h3>Activación y soporte</h3><p>Lo instalo en persona y sale en vivo. El primer mes va incluido, los meses 2 y 3 se pagan y después sigues mes a mes.</p><span class="meta">Mensualidad desde el mes 2</span></div>
     </div>
   </div>
 </section>
@@ -796,7 +778,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
         </div>
         <div class="case-body">
           <span class="status on-air"><svg class="ico"><use href="#i-check"/></svg>En producción</span>
-          <h3>VitalKine</h3><span class="sub">Plan 02 · Ecosistema Digital · Kinesiología</span>
+          <h3>VitalKine</h3><span class="sub">Web y reservas propias · Kinesiología</span>
           <p>Sitio web a medida con sistema de reservas propio. Dominio propio, SSL, diseño mobile-first y SEO local configurado desde el primer día.</p>
           <div class="tags"><span>HTML a medida</span><span>Reservas online</span><span>SEO local</span></div>
           <a class="case-link" href="https://vitalkine.com" target="_blank" rel="noopener">Visitar vitalkine.com <svg class="ico"><use href="#i-ext"/></svg></a>
@@ -874,11 +856,11 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
   <div class="wrap faq-grid">
     <div><span class="eyebrow" data-reveal>Preguntas frecuentes</span><h2 class="h2" style="margin-top:18px" data-reveal>Todo lo que <span class="g">necesitas saber.</span></h2><p class="lead" style="margin-top:18px" data-reveal>¿Otra duda? Escríbeme por WhatsApp y te respondo yo.</p></div>
     <div class="faq" data-stagger>
-      <details><summary>¿Cuánto tiempo toma implementar el sistema?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Entre 2 y 6 semanas según el plan: el Agente IA en 2 a 3, la Presencia Digital en 3 a 4, el Ecosistema en 4 a 5 y el Sistema con IA en 5 a 6. Hay un cronograma de hitos claro desde el día 1, y la instalación final la hago yo mismo, en persona.</p></details>
-      <details><summary>¿Puedo partir solo con una página web?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Sí. El Plan 01 (Presencia Digital, $490.000) es tu web profesional conectada a Google y WhatsApp. Cuando quieras ordenar todo con un sistema o sumar IA, escalas al plan siguiente sin perder lo construido.</p></details>
-      <details><summary>¿Puedo cancelar el soporte mensual cuando quiera?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Sí, es mes a mes, sin contrato de permanencia. El primer mes va incluido en todos los planes. Lo único que no se reembolsa es la implementación, que cubre la construcción del sistema.</p></details>
+      <details><summary>¿Cuánto tiempo toma implementar el sistema?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>El Esencial toma de 2 a 3 semanas y el Pro de 3 a 4, desde el anticipo. Hay un cronograma de hitos claro desde el día 1, y la instalación final la hago yo mismo, en persona.</p></details>
+      <details><summary>¿Puedo partir solo con una página web?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No la vendemos suelta: una página que nadie contesta no te resuelve el problema. El Esencial ($290.000) trae la página, el agente que responde y agenda, y el panel. Si después quieres el Pro, pagas solo la diferencia de implementación.</p></details>
+      <details><summary>¿Puedo cancelar la mensualidad cuando quiera?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Desde el mes 4, sí: es mes a mes. El primer mes va incluido y los meses 2 y 3 son el compromiso inicial. Si al terminar el primer mes el agente no te sirve, lo apagamos y no pagas esos dos meses. La implementación no se reembolsa, porque cubre la construcción del sistema.</p></details>
       <details><summary>¿Trabajan con negocios fuera de Rancagua?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Sí. El trabajo es remoto salvo la instalación final, y hemos trabajado con clientes en la Región de O'Higgins y Santiago. Rancagua es nuestra base, pero el servicio no tiene límite geográfico dentro de Chile.</p></details>
-      <details><summary>¿Qué pasa si no estoy conforme con los resultados?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Cada plan incluye hasta 2 rondas de revisión por etapa. Si al final de la entrega algo no cumple lo acordado en el brief inicial, se corrige sin costo adicional. La propuesta deja por escrito exactamente qué se entrega.</p></details>
+      <details><summary>¿Qué pasa si no estoy conforme con los resultados?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Cada pack incluye hasta 2 rondas de revisión por etapa. Si al final de la entrega algo no cumple lo acordado en el brief inicial, se corrige sin costo adicional. La propuesta deja por escrito exactamente qué se entrega.</p></details>
       <details><summary>¿El diagnóstico tiene algún costo?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No. El diagnóstico de 30 minutos es gratuito y sin compromiso. Es una conversación para entender tu negocio y ver si HORIZON es la solución correcta para ti.</p></details>
     </div>
   </div>
@@ -909,7 +891,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <footer>
   <div class="wrap">
     <div><a href="/" class="logo"><img src="/Identidad/Logo%20HORIZON.svg" alt="HORIZON" width="124" height="24"></a><p>Consultoría de Arquitectura Digital<br>Rancagua, Chile · 2026</p></div>
-    <nav aria-label="Pie de página"><a href="#sistema">Sistema</a><a href="#planes">Planes</a><a href="#casos">Casos</a><a href="/servicios">Servicios</a><a href="/recursos">Recursos</a><a href="/agendar">Agendar</a><a href="/privacidad">Privacidad</a></nav>
+    <nav aria-label="Pie de página"><a href="#sistema">Sistema</a><a href="#planes">Planes</a><a href="#casos">Casos</a><a href="/recursos">Recursos</a><a href="/agendar">Agendar</a><a href="/privacidad">Privacidad</a></nav>
     <small>horizonweb.cl</small>
   </div>
 </footer>

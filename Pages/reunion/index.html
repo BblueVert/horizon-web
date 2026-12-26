@@ -313,7 +313,7 @@ const CHECKLIST_ITEMS = [
   { cat: 'Preparación mental', items: [
     'Revisar las respuestas a los hooks pre-reunión',
     'Identificar el principal problema a resolver',
-    'Tener claro qué plan encaja mejor (Plan 01-04)',
+    'Tener claro qué pack encaja mejor (Esencial o Pro)',
     'Preparar el "vacío de conocimiento" para el cierre',
   ]},
   { cat: 'Logística', items: [
@@ -439,7 +439,7 @@ function renderBrief(){
   const contextoItems = [
     { label:'Sector / Rubro', value: l.sector||l.empresa||'—' },
     { label:'Canal',          value: l.canal||'—' },
-    { label:'Plan de interés',value: l.plan ? ({plan01:'Plan 01',plan02:'Plan 02',plan04:'Plan 03',plan05:'Plan 04',plan03:'Negocio Activo (legacy)'}[l.plan]||l.plan) : '—' },
+    { label:'Plan de interés',value: l.plan ? ({'terreno-esencial':'Pack Esencial','terreno-pro':'Pack Pro',plan01:'Plan 01',plan02:'Plan 02',plan04:'Plan 03',plan05:'Plan 04',plan03:'Negocio Activo (legacy)'}[l.plan]||l.plan) : '—' },
     { label:'Prioridad',      value: l.prioridad||'Media' },
   ];
   document.getElementById('contextoGrid').innerHTML = contextoItems.map(i=>

@@ -3,7 +3,7 @@
 const { httpsRequest, rateLimit, getIp, opsAuth } = require('../shared');
 
 // Claves históricas en la BD: plan04 = Sistema con IA, plan05 = Agente IA, plan03 = plan anterior
-const PLAN_PRICES = { plan01:490000, plan02:990000, plan03:null, plan04:1990000, plan05:1490000 };
+const PLAN_PRICES = { 'terreno-esencial':290000, 'terreno-pro':490000, plan01:490000, plan02:990000, plan03:null, plan04:1990000, plan05:1490000 };
 const PIPELINE_STATUSES = ['new','contactado','propuesta','arranque'];
 
 module.exports = async function handler(req, res) {

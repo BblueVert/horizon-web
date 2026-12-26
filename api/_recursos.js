@@ -5,12 +5,10 @@
 // resultado se calcula acá (el cliente nunca decide su propio puntaje).
 // El prefijo "_" evita que Vercel lo publique como función.
 
-const PLAN_INFO = {
-  plan01: { codigo: 'Plan 01', nombre: 'Presencia Digital',       url: '/plan-01', precio: '$490.000' },
-  plan02: { codigo: 'Plan 02', nombre: 'Ecosistema Digital',      url: '/plan-02', precio: '$990.000' },
-  plan04: { codigo: 'Plan 03', nombre: 'Sistema con IA',          url: '/plan-03', precio: '$1.990.000' },
-  plan05: { codigo: 'Plan 04', nombre: 'Agente IA Personalizado', url: '/plan-04', precio: 'desde $1.490.000' },
-};
+// Las claves guardadas en la base no cambian; se muestran como los dos packs vigentes.
+const ESENCIAL = { codigo: 'Pack Esencial', nombre: 'Contesta y agenda', url: '/terreno/esencial', precio: '$290.000' };
+const PRO      = { codigo: 'Pack Pro', nombre: 'Contesta, agenda y hace volver', url: '/terreno/pro', precio: '$490.000' };
+const PLAN_INFO = { plan01: ESENCIAL, plan02: PRO, plan04: PRO, plan05: ESENCIAL };
 
 const RECURSOS = {
   contexto: {
