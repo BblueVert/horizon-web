@@ -80,7 +80,6 @@
     var el = e.target.closest && e.target.closest('a, button, summary'); if (!el || el.closest('#hzAviso')) return;
     var href = el.getAttribute('href') || '', d = el.dataset;
     if (el.tagName === 'SUMMARY') { if (!el.parentNode.open) anotar('duda', el.textContent.trim()); return; }
-    if (d.rubro) return anotar('rubro', d.rubro);
     if (href.indexOf('/demo/') === 0) hito('AbrioDemo');
     anotar('clic', /wa\.me\//.test(href) ? 'whatsapp' : d.origin || (el.matches('.cal-day, [data-f]') ? 'elegir-dia' : el.matches('.slot, [data-h]') ? 'elegir-hora'
       : d.reservar ? 'reservar' : d.prod ? 'ver-producto' : el.id || el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) || el.getAttribute('aria-label')));
@@ -107,6 +106,7 @@
 
   // ── Entrada ──
   anotar('vista', (function () { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { return ''; } })(), Math.round(performance.now()));
+  if (document.documentElement.dataset.rubro) anotar('rubro', document.documentElement.dataset.rubro); // versión que mostró la portada según el anuncio
   if (pagina === '/agendar') hito('EmpezoAgendar');
   enviar();
 })();

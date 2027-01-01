@@ -111,11 +111,7 @@ a { color: inherit; }
 .hero h1 .line > .g { padding-bottom: .16em; margin-bottom: -.16em; }
 .hero .lead { max-width: 40ch; }
 .hero .lead strong { color: var(--ink); font-weight: 700; }
-.para { margin-bottom: 22px; }
-.para p { font-size: 15px; color: var(--ink2); max-width: 46ch; } .para strong { color: var(--ink); }
-.para div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.para button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font: 600 15px/1 var(--font); cursor: pointer; }
-.para button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.para { margin-bottom: 22px; font-size: 15px; font-weight: 600; color: var(--ink); max-width: 46ch; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
 .trust { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 26px; font-size: 13px; color: var(--ink2); }
 .trust span { display: inline-flex; align-items: center; gap: 7px; }
@@ -527,20 +523,13 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <section class="hero" data-seccion="portada">
   <div class="wrap">
     <div>
-      <div class="para" data-intro>
-        <p id="paraQuien"><strong>Para dueñas y dueños de centros que atienden con hora en Rancagua y Machalí.</strong> Elige el tuyo:</p>
-        <div role="group" aria-labelledby="paraQuien" id="rubros">
-          <button type="button" data-rubro="kine" aria-pressed="true">Kinesiología</button>
-          <button type="button" data-rubro="estetica" aria-pressed="false">Estética</button>
-          <button type="button" data-rubro="dental" aria-pressed="false">Dental</button>
-        </div>
-      </div>
+      <p class="para" data-intro>Para dueñas y dueños de centros que atienden con hora en Rancagua y Machalí.</p>
       <h1>
         <span class="line"><span>Mientras atiendes,</span></span>
         <span class="line"><span>tu WhatsApp responde</span></span>
         <span class="line"><span class="g">y agenda la hora.</span></span>
       </h1>
-      <p class="lead" data-intro><strong data-t="escena">Son las 21:40, estás cenando y un paciente pregunta si tienes hora para mañana.</strong> HORIZON instala en tu centro un asistente que le contesta con tus precios y le toma la hora.</p>
+      <p class="lead" data-intro><strong data-t="escena">Son las 21:40, estás cenando y alguien pregunta si tienes hora para mañana.</strong> HORIZON instala en tu centro un asistente que le contesta con tus precios y le toma la hora.</p>
       <div class="cta-row" data-intro>
         <a href="/agendar" class="btn btn-acc" data-origin="hero">Agendar mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
         <a href="/demo/kine" class="btn btn-ghost" data-demo data-origin="hero-demo">Ver cómo contesta</a>
@@ -585,23 +574,24 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <script>
-// Habla el idioma de cada rubro. Entra por ?rubro=, por el nombre del anuncio (utm_content=kine-…) o por el botón.
+// La página se adapta sola al anuncio que trajo a la persona: utm_content=kine-…, estetica-…, dental-… (o ?rubro=).
+// Nunca se lo dice. Sin anuncio queda la versión general, que es la que está escrita en el HTML.
 (function () {
   var R = {
-    kine: { h1: '21:40', h2: '21:41', escena: 'Son las 21:40, estás cenando y un paciente pregunta si tienes hora para mañana.', negocio: 'Kine Movimiento', m1: 'Hola, ¿tienen hora para mañana?', m2: '¡Hola! La sesión cuesta $18.000. Mañana tengo a las 11:00 o a las 18:15. ¿Cuál te acomoda?', m3: '18:15 porfa', m4: 'Listo, tu hora quedó tomada para mañana a las 18:15.', reserva: 'Hora tomada · 18:15', p1: '¿Atienden a domicilio en Machalí?', p2: 'Sí, la sesión a domicilio cuesta $28.000 y dura 45 minutos. ¿Te muestro las horas de esta semana?' },
-    estetica: { h1: '16:20', h2: '16:21', escena: 'Estás con una clienta, tienes las manos ocupadas y otra pregunta si queda hora para el viernes.', negocio: 'Studio Lumière', m1: 'Hola, ¿queda hora el viernes para lifting de pestañas?', m2: '¡Hola! El lifting cuesta $18.000 y dura 60 minutos. El viernes tengo a las 12:00 o a las 17:00. ¿Cuál prefieres?', m3: 'A las 17:00', m4: 'Listo, tu hora quedó tomada para el viernes a las 17:00.', reserva: 'Hora tomada · 17:00', p1: '¿Cuánto cuestan las uñas acrílicas?', p2: 'Cuestan $25.000 y toman 2 horas. ¿Te muestro las horas de esta semana?' },
-    dental: { h1: '11:05', h2: '11:06', escena: 'Tienes a un paciente en el sillón y el teléfono suena por tercera vez.', negocio: 'Clínica Dental Sonríe', m1: 'Hola, quiero una limpieza, ¿tienen hora esta semana?', m2: '¡Hola! La limpieza cuesta $30.000 y dura 45 minutos. El jueves tengo a las 10:00 o a las 16:30. ¿Cuál te acomoda?', m3: 'Jueves 16:30', m4: 'Listo, tu hora quedó tomada para el jueves a las 16:30.', reserva: 'Hora tomada · 16:30', p1: '¿Cuánto cuesta la evaluación?', p2: 'Cuesta $10.000, dura 30 minutos e incluye el plan de tratamiento. ¿Te muestro las horas de esta semana?' }
+    kine: { h1: '21:40', h2: '21:41', escena: 'Son las 21:40, estás cenando y un paciente pregunta si tienes hora para mañana.', negocio: 'Kine Movimiento', m1: 'Hola, ¿tienen hora para mañana?', m2: '¡Hola! La sesión cuesta $18.000. Mañana tengo a las 11:00 o a las 18:15. ¿Cuál te acomoda?', m3: '18:15 porfa', m4: 'Listo, tu hora quedó tomada para mañana a las 18:15.', reserva: 'Hora tomada · 18:15', gente: 'pacientes', uno: 'paciente', caso: 'El más parecido a tu centro es VitalKine, que atiende kinesiología a domicilio en Rancagua y recibe reservas desde su propia web.', p1: '¿Atienden a domicilio en Machalí?', p2: 'Sí, la sesión a domicilio cuesta $28.000 y dura 45 minutos. ¿Te muestro las horas de esta semana?' },
+    estetica: { h1: '16:20', h2: '16:21', escena: 'Estás con una clienta, tienes las manos ocupadas y otra pregunta si queda hora para el viernes.', negocio: 'Studio Lumière', m1: 'Hola, ¿queda hora el viernes para lifting de pestañas?', m2: '¡Hola! El lifting cuesta $18.000 y dura 60 minutos. El viernes tengo a las 12:00 o a las 17:00. ¿Cuál prefieres?', m3: 'A las 17:00', m4: 'Listo, tu hora quedó tomada para el viernes a las 17:00.', reserva: 'Hora tomada · 17:00', gente: 'clientas', uno: 'clienta', p1: '¿Cuánto cuestan las uñas acrílicas?', p2: 'Cuestan $25.000 y toman 2 horas. ¿Te muestro las horas de esta semana?' },
+    dental: { h1: '11:05', h2: '11:06', escena: 'Tienes a un paciente en el sillón y el WhatsApp suena por tercera vez.', negocio: 'Clínica Dental Sonríe', m1: 'Hola, quiero una limpieza, ¿tienen hora esta semana?', m2: '¡Hola! La limpieza cuesta $30.000 y dura 45 minutos. El jueves tengo a las 10:00 o a las 16:30. ¿Cuál te acomoda?', m3: 'Jueves 16:30', m4: 'Listo, tu hora quedó tomada para el jueves a las 16:30.', reserva: 'Hora tomada · 16:30', gente: 'pacientes', uno: 'paciente', p1: '¿Cuánto cuesta la evaluación?', p2: 'Cuesta $10.000, dura 30 minutos e incluye el plan de tratamiento. ¿Te muestro las horas de esta semana?' }
   };
-  var qs = new URLSearchParams(location.search), botones = document.querySelectorAll('#rubros button');
+  var qs = new URLSearchParams(location.search);
   function poner(k) {
-    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = R[k][el.dataset.t]; });
+    document.querySelectorAll('[data-t]').forEach(function (el) { if (R[k][el.dataset.t]) el.textContent = R[k][el.dataset.t]; });
     document.querySelectorAll('[data-demo]').forEach(function (el) { el.href = '/demo/' + k; });
-    botones.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.rubro === k); });
   }
-  botones.forEach(function (b) { b.addEventListener('click', function () { poner(b.dataset.rubro); }); });
   var pedido = (qs.get('rubro') || qs.get('utm_content') || '').toLowerCase().normalize('NFD').replace(/[^a-z-]/g, '').split('-')[0];
   if (pedido === 'kinesiologia') pedido = 'kine';
-  function aplicar() { if (R.hasOwnProperty(pedido) && pedido !== 'kine') poner(pedido); }
+  // Se recuerda durante la visita, para que siga igual al volver desde la demo o los planes.
+  try { if (R.hasOwnProperty(pedido)) { sessionStorage.setItem('hz_rubro', pedido); document.documentElement.dataset.rubro = pedido; } else pedido = sessionStorage.getItem('hz_rubro'); } catch (e) {}
+  function aplicar() { if (R.hasOwnProperty(pedido)) poner(pedido); }
   aplicar(); document.addEventListener('DOMContentLoaded', aplicar); // el resto de la página aún no existe en la primera pasada
 })();
 </script>
@@ -713,7 +703,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
         </div>
       </article>
       <article class="pillar p-cta">
-        <div><span class="eyebrow" style="color:#C9C3D6">Demo abierta</span><p class="h3" style="margin-top:16px">Escríbele como si fueras tu cliente.</p></div>
+        <div><span class="eyebrow" style="color:#C9C3D6">Demo abierta</span><p class="h3" style="margin-top:16px">Escríbele como si fueras tu <span data-t="uno">cliente</span>.</p></div>
         <div><p style="margin-bottom:20px">Es un centro inventado, con precios de ejemplo. Pregúntale por una hora y mira qué contesta.</p><a href="/demo/kine" class="btn btn-acc" data-demo data-origin="sistema">Probar la demo <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
     </div>
@@ -755,7 +745,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow" data-reveal>Trabajo real</span><h2 class="h2" data-reveal>Trabajos que <span class="g">puedes visitar hoy.</span></h2></div>
-      <p class="lead" data-reveal>El más parecido a tu centro es VitalKine, que atiende kinesiología a domicilio en Rancagua y recibe reservas desde su propia web.</p>
+      <p class="lead" data-reveal data-t="caso">VitalKine atiende kinesiología a domicilio en Rancagua y recibe reservas desde su propia web.</p>
     </div>
     <div class="cases" id="casesRail" data-stagger>
       <!-- CASO · VitalKine -->
@@ -881,10 +871,10 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
     </div>
     <div class="steps" id="steps">
       <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-ear"/></svg></span><span class="num">01</span><h3>Conversamos 30 minutos</h3><p>Me cuentas cómo te piden hora tus clientes y calculamos cuántos se quedan sin respuesta.</p><span class="meta">30 min · Sin compromiso</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-ear"/></svg></span><span class="num">01</span><h3>Conversamos 30 minutos</h3><p>Me cuentas cómo te piden hora tus <span data-t="gente">clientes</span> y calculamos cuántas consultas se quedan sin respuesta.</p><span class="meta">30 min · Sin compromiso</span></div>
       <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-blueprint"/></svg></span><span class="num">02</span><h3>Recibes el plan por escrito</h3><p>Dice qué se instala, cuánto cuesta y en qué plazo queda andando.</p><span class="meta">3–5 días hábiles</span></div>
       <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-build"/></svg></span><span class="num">03</span><h3>Armo tu asistente</h3><p>Cargo tus servicios, tus precios y tus horarios, y vas viendo el avance.</p><span class="meta">2–4 semanas según pack</span></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="num">04</span><h3>Lo dejo andando en tu local</h3><p>Lo instalo en persona y durante el primer mes lo ajusto con las preguntas reales de tus clientes.</p><span class="meta">Mensualidad desde el mes 2</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="num">04</span><h3>Lo dejo andando en tu local</h3><p>Lo instalo en persona y durante el primer mes lo ajusto con las preguntas reales de tus <span data-t="gente">clientes</span>.</p><span class="meta">Mensualidad desde el mes 2</span></div>
     </div>
   </div>
 </section>
@@ -894,7 +884,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
   <div class="wrap faq-grid">
     <div><span class="eyebrow" data-reveal>Preguntas frecuentes</span><h2 class="h2" style="margin-top:18px" data-reveal>Antes de agendar, <span class="g">resuelve tus dudas.</span></h2><p class="lead" style="margin-top:18px" data-reveal>Si te queda otra, escríbeme por WhatsApp y te respondo yo.</p></div>
     <div class="faq" data-stagger>
-      <details><summary>¿Mis pacientes o clientes van a hablar con un robot?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>El asistente contesta precios y horarios, y toma la hora. Cuando la conversación necesita a una persona, te avisa por WhatsApp con un resumen para que sigas tú.</p></details>
+      <details><summary>¿Mis <span data-t="gente">clientes</span> van a hablar con un robot?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>El asistente contesta precios y horarios, y toma la hora. Cuando la conversación necesita a una persona, te avisa por WhatsApp con un resumen para que sigas tú.</p></details>
       <details><summary>¿Puede dar indicaciones de salud?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Lo configuramos para que no dé diagnósticos ni tratamientos. Esas preguntas las lleva a una hora de evaluación contigo.</p></details>
       <details><summary>¿Tengo que saber de computación?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No. Yo lo instalo en tu local y tú ves las horas y las consultas en una pantalla, desde el celular.</p></details>
       <details><summary>¿Cuánto tiempo toma implementar el sistema?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>El Esencial toma de 2 a 3 semanas y el Pro de 3 a 4, desde el anticipo. Hay un cronograma de hitos claro desde el día 1, y la instalación final la hago yo mismo, en persona.</p></details>
@@ -918,7 +908,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
         <a href="/agendar" class="btn btn-acc" data-origin="cta-seccion" data-reveal>Agendar mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="checks" data-stagger>
-        <li><span class="n">01</span><div><strong>Cómo llegan tus clientes</strong><small>WhatsApp, Instagram, Google o recomendados.</small></div></li>
+        <li><span class="n">01</span><div><strong>Cómo llegan tus <span data-t="gente">clientes</span></strong><small>WhatsApp, Instagram, Google o recomendados.</small></div></li>
         <li><span class="n">02</span><div><strong>Dónde se pierden</strong><small>Mensajes sin contestar y horas que no se concretan.</small></div></li>
         <li><span class="n">03</span><div><strong>Qué conviene hacer primero</strong><small>Con tus números a la vista.</small></div></li>
         <li><span class="n">04</span><div><strong>Si HORIZON te sirve</strong><small>Si no calza con tu centro, te lo digo.</small></div></li>
