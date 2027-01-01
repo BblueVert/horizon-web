@@ -176,7 +176,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
       <ol class="steps-bar" id="stepsBar"><li class="on">1 · Antes de agendar</li><li>2 · Elige tu horario</li></ol>
 
       <!-- PASO 1: calificación -->
-      <form class="panel" id="stepQ" novalidate data-intro>
+      <form class="panel" id="stepQ" data-seccion="preguntas" novalidate data-intro>
         <h2>Tres preguntas rápidas</h2>
         <p class="sub">Así llegamos a la sesión con lo importante y no pierdes tiempo.</p>
 
@@ -227,7 +227,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
       </form>
 
       <!-- TODAVÍA NO -->
-      <form class="panel" id="stepNo" hidden novalidate>
+      <form class="panel" id="stepNo" data-seccion="todavia-no" hidden novalidate>
         <span class="nurture-ic t-lilac"><svg class="ico"><use href="/shared/hz-sprite.svg#i-book"/></svg></span>
         <h2>Todavía no es el momento, y está perfecto.</h2>
         <p class="sub">Mientras tanto, estos recursos gratuitos te ayudan a ordenar tu negocio. Si quieres, te escribo cuando tenga sentido conversar.</p>
@@ -245,7 +245,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
       </form>
 
       <!-- PASO 2: horario y datos -->
-      <form class="panel" id="stepCal" hidden novalidate>
+      <form class="panel" id="stepCal" data-seccion="horario" hidden novalidate>
         <h2>Elige día y horario</h2>
         <p class="sub">Horario de Chile. Te llega la invitación con el link de Meet al instante.</p>
         <div class="when">
@@ -357,7 +357,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
     if (err) return setStatus(st, 'error', err);
     btn.disabled = true;
     post({ nombre: nombre, telefono: telefono, email: email, presupuesto: 'no', volumen: calif.volumen, decisor: calif.decisor, source: window._source || '' })
-      .then(function () { setStatus(st, 'ok', 'Listo, ' + nombre.split(' ')[0] + '. Te escribo cuando tenga sentido conversar.'); btn.hidden = true; })
+      .then(function () { if (window.hzRecorrido) window.hzRecorrido('sin_presupuesto'); setStatus(st, 'ok', 'Listo, ' + nombre.split(' ')[0] + '. Te escribo cuando tenga sentido conversar.'); btn.hidden = true; })
       .catch(function (x) { setStatus(st, 'error', x.message); btn.disabled = false; });
   });
 
@@ -445,6 +445,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
       .then(function (d) {
         var meet = d.meetLink || '';
         if (window.hzMedir) window.hzMedir.evento('Schedule');
+        if (window.hzRecorrido) window.hzRecorrido('agendo');
         setStatus(st, 'ok', meet ? 'Diagnóstico confirmado. Tu link de Meet: ' + meet : d.invitacion ? 'Diagnóstico confirmado. Te llega la confirmación por email.' : 'Diagnóstico agendado. Benja te confirma por WhatsApp.');
         try { sessionStorage.setItem('horizon_booking', JSON.stringify({ attendeeName: nombre, attendeeEmail: email, startTime: d.reunionFecha || selDate, meetLink: meet, invitacion: d.invitacion !== false, portalUrl: d.portalUrl || '' })); } catch (x) {}
         setTimeout(function () { location.href = '/booking-confirm'; }, 2200);
@@ -453,6 +454,8 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
   });
 })();
 </script>
+<!-- Recorrido anónimo de la visita → /ops/recorrido -->
+<script src="/shared/recorrido.js"></script>
 <!-- Vercel Web Analytics -->
 <script src="/shared/analytics.js"></script>
 </body>

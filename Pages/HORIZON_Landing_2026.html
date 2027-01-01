@@ -524,7 +524,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <main id="main">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" data-seccion="portada">
   <div class="wrap">
     <div>
       <div class="para" data-intro>
@@ -632,9 +632,9 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- PROBLEMA -->
-<section class="sec" id="problema">
+<section class="sec" id="problema" data-seccion="dia-a-dia">
   <div class="wrap problem">
-    <aside class="problem-art calc" id="calculadora" data-reveal aria-labelledby="calcTitle">
+    <aside class="problem-art calc" id="calculadora" data-seccion="calculadora" data-reveal aria-labelledby="calcTitle">
       <div class="calc-head">
         <span class="ic t-peach"><svg class="ico"><use href="#i-panel"/></svg></span>
         <div><h3 id="calcTitle">¿Cuánto se te escapa al mes?</h3><p>Muévelo con los números de tu centro.</p></div>
@@ -674,7 +674,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- SISTEMA -->
-<section class="sec system" id="sistema">
+<section class="sec system" id="sistema" data-seccion="como-funciona">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow" data-reveal>Cómo funciona</span><h2 class="h2" data-reveal>Un asistente que contesta <span class="g">y toma la hora por ti.</span></h2></div>
@@ -721,7 +721,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- COMPARACIÓN -->
-<section class="sec" id="enfoque">
+<section class="sec" id="enfoque" data-seccion="comparacion">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow" data-reveal>La diferencia</span><h2 class="h2" data-reveal>Así cambia tu día <span class="g">cuando alguien más contesta.</span></h2></div>
@@ -751,7 +751,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- CASOS -->
-<section class="sec system" id="casos">
+<section class="sec system" id="casos" data-seccion="casos">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow" data-reveal>Trabajo real</span><h2 class="h2" data-reveal>Trabajos que <span class="g">puedes visitar hoy.</span></h2></div>
@@ -842,7 +842,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- PLANES -->
-<section class="sec" id="planes">
+<section class="sec" id="planes" data-seccion="precios">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow" data-reveal>Precios</span><h2 class="h2" data-reveal>Cuánto cuesta <span class="g">y qué recibes.</span></h2></div>
@@ -873,7 +873,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- PROCESO -->
-<section class="sec system" id="proceso">
+<section class="sec system" id="proceso" data-seccion="proceso">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow" data-reveal>Cómo trabajamos</span><h2 class="h2" data-reveal>En pocas semanas, <span class="g">tu WhatsApp queda contestando.</span></h2></div>
@@ -890,7 +890,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- FAQ -->
-<section class="sec" id="faq">
+<section class="sec" id="faq" data-seccion="dudas">
   <div class="wrap faq-grid">
     <div><span class="eyebrow" data-reveal>Preguntas frecuentes</span><h2 class="h2" style="margin-top:18px" data-reveal>Antes de agendar, <span class="g">resuelve tus dudas.</span></h2><p class="lead" style="margin-top:18px" data-reveal>Si te queda otra, escríbeme por WhatsApp y te respondo yo.</p></div>
     <div class="faq" data-stagger>
@@ -908,7 +908,7 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 </section>
 
 <!-- CTA FINAL -->
-<section class="final" id="diagnostico">
+<section class="final" id="diagnostico" data-seccion="cierre">
   <div class="wrap">
     <div class="final-card">
       <div>
@@ -1063,6 +1063,8 @@ document.querySelectorAll('.dots[data-rail]').forEach(function (dots) {
 </script>
 <!-- Origen del anuncio + píxel de Meta (con permiso) -->
 <script src="/shared/meta-pixel.js"></script>
+<!-- Recorrido anónimo de la visita → /ops/recorrido -->
+<script src="/shared/recorrido.js"></script>
 <!-- Vercel Web Analytics -->
 <script src="/shared/analytics.js"></script>
 </body>

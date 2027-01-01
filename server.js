@@ -151,6 +151,8 @@ app.get(['/visita', '/visita/:slug'], (_req, res) => res.sendFile(path.join(__di
 app.get('/c/:token/:doc', (req, res) => { req.query = { ...req.query, t: req.params.token, doc: req.params.doc }; return documentos(req, res); });
 app.get('/c/:token', (_req, res) => res.sendFile(path.join(__dirname, 'Pages/portal/index.html')));
 app.get('/api/portal',  rateLimitMiddleware(60_000, 30), portal);
+app.get('/api/recorrido',  require('./api/recorrido')); // recorrido anónimo de las visitas
+app.post('/api/recorrido', require('./api/recorrido'));
 app.get('/api/recursos',  recursos);
 app.post('/api/recursos', recursos);
 app.post('/api/portal', rateLimitMiddleware(60_000, 20), portal);
@@ -173,6 +175,7 @@ const opsPages = {
   '/ops/deep-work':       'OPS/deep-work.html',
   '/ops/leads-activos':   'OPS/leads-activos.html',
   '/ops/demos':           'OPS/demos.html',
+  '/ops/recorrido':       'OPS/recorrido.html',
   '/ops/objetivos':       'OPS/objetivos.html',
   '/ops/agenda':          'OPS/agenda.html',
   '/ops/tareas':          'OPS/tareas.html',

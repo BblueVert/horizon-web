@@ -79,6 +79,7 @@
   window.hzMedir = {
     origen: function () { return origen; },
     evento: function (nombre, datos) { if (cargado) window.fbq('track', nombre, datos || {}); },
+    hito: function (nombre) { if (cargado) window.fbq('trackCustom', nombre); },
     cambiarPermiso: aviso,
     activo: activo
   };

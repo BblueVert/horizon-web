@@ -712,6 +712,7 @@ body.con-barra footer { padding-bottom: 110px; }
       if (r.status === 409) { RES.fecha = RES.fecha; return verHoras(d.error); }
       if (!r.ok) throw new Error(d.error || 'No se pudo reservar');
       var links = fmt((d.extras || []).join('\n\n')).replace(/(https?:\/\/\S+)/g, '<a href="$1" target="_blank" rel="noopener">Pagar ahora →</a>');
+      if (window.hzRecorrido) window.hzRecorrido('demo_reserva');
       $('resCaja').innerHTML = cab('Reserva confirmada') + '<div class="cuerpo" style="text-align:center"><div class="ok-ico">✓</div>' +
         '<div style="font-size:20px;font-weight:800">¡Listo, ' + esc($('rNom') ? $('rNom').value.split(' ')[0] : '') + '!</div>' +
         '<div style="margin:6px 0 2px;font-weight:700">' + esc(fechaLarga(RES.fecha)) + ' · ' + esc(RES.etiqueta || RES.hora) + '</div><div style="color:var(--ink2)">' + esc(RES.servicio) + ' · código ' + esc(d.codigo) + '</div>' +
@@ -771,6 +772,8 @@ body.con-barra footer { padding-bottom: 110px; }
   });
 })();
 </script>
+<!-- Recorrido anónimo de la visita → /ops/recorrido -->
+<script src="/shared/recorrido.js"></script>
 <script src="/shared/analytics.js"></script>
 </body>
 </html>

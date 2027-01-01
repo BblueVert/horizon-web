@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HORIZON OPS · Recorrido web</title>
+<link rel="icon" type="image/png" href="../Identidad/Logo ISO.png">
+<link rel="manifest" href="/OPS/manifest.webmanifest">
+<meta name="theme-color" content="#1A1626">
+<link rel="apple-touch-icon" href="/Identidad/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HORIZON OPS">
+<script src="/OPS/shared/ops-splash.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="/OPS/shared/ops.css">
+<style>
+.rw-fil{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+.rw-fil label{font-size:13px;font-weight:600;color:var(--text2);display:grid;gap:4px;min-width:0;}
+.rw-fil select{min-height:44px;max-width:100%;padding:0 12px;border-radius:10px;border:1px solid var(--border2);background:var(--card);color:var(--text);font:inherit;font-size:14px;}
+.rw-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.rw-kpi,.rw-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0;}
+.rw-kpi small{display:block;font-size:13px;color:var(--text2);} .rw-kpi b{font-size:26px;font-variant-numeric:tabular-nums;color:var(--text);}
+.rw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.rw-card h2{font-size:16px;margin:0 0 4px;color:var(--text);} .rw-card p{font-size:13px;color:var(--text2);margin:0 0 12px;line-height:1.5;}
+.rw-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:14px;margin-bottom:10px;color:var(--text);}
+.rw-f b{font-variant-numeric:tabular-nums;} .rw-f i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--card3);overflow:hidden;}
+.rw-f i::after{content:'';display:block;height:100%;width:var(--w);background:var(--h1);border-radius:4px;}
+.rw-tw{overflow-x:auto;} .rw-tw table{border-collapse:collapse;width:100%;font-size:13px;color:var(--text);}
+.rw-tw th,.rw-tw td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.rw-tw th{color:var(--text2);font-weight:600;} .rw-tw th:first-child,.rw-tw td:first-child{text-align:left;white-space:normal;min-width:160px;}
+.rw-v{border-bottom:1px solid var(--border);} .rw-v summary{cursor:pointer;padding:12px 0;font-size:14px;color:var(--text);line-height:1.5;}
+.rw-v ol{margin:0 0 14px;padding-left:22px;font-size:13px;color:var(--text2);line-height:1.7;}
+@media(max-width:900px){.rw-kpis{grid-template-columns:repeat(2,1fr);}.rw-grid{grid-template-columns:minmax(0,1fr);}}
+</style>
+<script src="/shared/hz-icons.js"></script>
+</head>
+<body>
+<div class="ops-layout">
+  <main class="ops-main">
+    <div class="ops-header"><div>
+      <h1 class="ops-page-title">Recorrido web</h1>
+      <div class="ops-page-sub">Cómo navega y dónde se va la gente que entra a la portada</div>
+    </div></div>
+    <div class="ops-content">
+      <div class="rw-fil">
+        <label>Período<select id="fDias"><option value="1">Últimas 24 horas</option><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">12 meses</option></select></label>
+        <label>Anuncio u origen<select id="fOrigen"><option value="">Todos</option></select></label>
+      </div>
+      <div id="rw" aria-live="polite"><div class="ops-loading"><div class="ops-spinner"></div>Cargando…</div></div>
+    </div>
+  </main>
+</div>
+<script src="/OPS/shared/ops-auth.js"></script>
+<script src="/OPS/shared/ops-nav.js"></script>
+<script>
+try { localStorage.setItem('hz_recorrido', 'no'); } catch (e) {} // este navegador es del equipo: sus visitas no se cuentan
+const $ = id => document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const SEC = {portada:'Portada','dia-a-dia':'Tu día a día',calculadora:'Calculadora','como-funciona':'Cómo funciona',comparacion:'Comparación',casos:'Casos',precios:'Precios',proceso:'Proceso',dudas:'Preguntas frecuentes',cierre:'Cierre',preguntas:'Las tres preguntas','todavia-no':'Sin presupuesto todavía',horario:'Elegir horario',pagina:'Página'};
+const BOT = {whatsapp:'WhatsApp',hero:'Agendar (portada)','hero-demo':'Ver cómo contesta (portada)',nav:'Diagnóstico gratis (menú)','nav-mobile':'Agendar (menú celular)',sistema:'Probar la demo',calculadora:'Revisar mis números','cta-seccion':'Agendar (cierre)',btnQ:'Terminó las tres preguntas',btnCal:'Confirmar diagnóstico',btnNo:'Dejar contacto sin presupuesto',menuBtn:'Abrir menú','elegir-dia':'Elegir día','elegir-hora':'Elegir hora'};
+const pag = p => p==='/' ? 'Inicio' : p==='/agendar' ? 'Agendar' : 'Demo '+p.replace('/demo/','');
+const lugar = x => pag(x.pagina)+' · '+(SEC[x.detalle]||x.detalle||'Página');
+const seg = s => {s=Math.round(s||0);return s<60?s+' s':Math.floor(s/60)+' min '+(s%60)+' s';};
+const pct = (a,b) => b?Math.round(a/b*100)+'%':'–';
+const fila = (t,n,tot,extra) => `<div class="rw-f"><span>${esc(t)}</span><b>${n}${extra?' · '+extra:''}</b><i style="--w:${tot?Math.min(100,n/tot*100):0}%"></i></div>`;
+const card = (h,p,c) => `<section class="rw-card"><h2>${h}</h2><p>${p}</p>${c||'<p>Sin datos todavía.</p>'}</section>`;
+const paso = p => ({vista:()=>'Abrió '+pag(p.pagina)+(p.detalle?' desde '+p.detalle:''),seccion:()=>'Vio '+lugar(p),salida:()=>'Dejó la página en '+lugar(p),clic:()=>'Tocó '+(BOT[p.detalle]||p.detalle),duda:()=>'Abrió la duda: '+p.detalle,rubro:()=>'Eligió rubro: '+p.detalle,calculadora:()=>{const c=String(p.detalle).split('|');return `Calculadora: ${c[0]} mensajes por semana, ${c[1]}% sin respuesta, $${Number(c[2]).toLocaleString('es-CL')}`;},respuesta:()=>'Respondió '+p.detalle,error:()=>'Error: '+p.detalle,demo_reserva:()=>'Tomó una hora de prueba en la demo',sin_presupuesto:()=>'Dejó su contacto sin presupuesto',agendo:()=>'Agendó el diagnóstico'}[p.tipo]||(()=>p.tipo))();
+
+function pintar(d){
+  const t=d.total, n=t.visitas;
+  if(!n){$('rw').innerHTML='<div class="ops-empty"><div class="ops-empty-text">Todavía no hay visitas en este período.</div></div>';return;}
+  const det=(tipo,f)=>d.detalles.filter(x=>x.tipo===tipo&&(!f||f(x)));
+  const lista=(a,f)=>a.slice(0,12).map(x=>fila(f(x),x.visitas,n,pct(x.visitas,n))).join('');
+  const perdidas=d.salidas.reduce((s,x)=>s+x.visitas,0), c=d.calculadora||{};
+  const errores=det('error').concat(det('respuesta'));
+  $('rw').innerHTML=(n<100?`<p class="ops-page-sub" style="margin-bottom:12px">Son ${n} visitas. Con menos de 100, los porcentajes cambian mucho de un día a otro.</p>`:'')+
+  `<div class="rw-kpis"><div class="rw-kpi"><small>Visitas</small><b>${n}</b></div><div class="rw-kpi"><small>Tiempo activo típico</small><b>${seg(t.segundos)}</b></div><div class="rw-kpi"><small>Tocaron WhatsApp</small><b>${t.whatsapp}</b></div><div class="rw-kpi"><small>Agendaron</small><b>${t.agendo}</b></div></div>
+  <div class="rw-grid">`+
+  card('Hasta dónde llegan','Visitas que hicieron cada cosa. El porcentaje es sobre el total que entró.',[['Entraron',n],['Bajaron de la portada',t.bajo],['Vieron cómo funciona',t.sistema],['Vieron los precios',t.precios],['Abrieron la demo',t.demo],['Abrieron agendar',t.agendar],['Terminaron las tres preguntas',t.preguntas],['Agendaron',t.agendo]].map(x=>fila(x[0],x[1],n,pct(x[1],n))).join(''))+
+  card('Dónde se van','Lo último que miraron quienes no agendaron.',d.salidas.slice(0,12).map(x=>fila(lugar(x),x.visitas,perdidas,pct(x.visitas,perdidas))).join(''))+
+  card('Cuánto se quedan en cada parte','Visitas que la miraron y segundos en promedio.',d.secciones.slice(0,16).map(x=>fila(lugar(x),x.visitas,n,seg(x.segundos))).join(''))+
+  card('Qué tocan','Visitas que tocaron cada botón.',lista(det('clic'),x=>BOT[x.detalle]||x.detalle))+
+  card('Qué dudas abren','Sirven como tema para los próximos anuncios.',lista(det('duda'),x=>x.detalle))+
+  card('Qué contestan y qué errores ven','Respuestas antes de agendar y mensajes de error del formulario.',lista(errores,x=>(x.tipo==='error'?'Error: ':'')+x.detalle))+
+  card('Rubro y equipo','Rubro elegido a mano, no el que trae el anuncio.',lista(det('rubro'),x=>'Rubro: '+x.detalle)+d.dispositivos.map(x=>fila('Equipo: '+x.dispositivo,x.visitas,n,pct(x.visitas,n))).join(''))+
+  card('Calculadora y carga',`La página carga en ${d.carga_ms?(d.carga_ms/1000).toFixed(1).replace('.',',')+' s':'–'} en una visita típica.`,c.visitas?`<p>La usaron ${c.visitas} visitas. Lo típico: ${Math.round(c.mensajes)} mensajes por semana, ${Math.round(c.sin_respuesta)}% sin respuesta y $${Math.round(c.precio).toLocaleString('es-CL')} por atención.</p>`:'<p>Nadie ha usado la calculadora.</p>')+`</div>`+
+  card('Anuncio por anuncio','Compara cuál trae gente que avanza, además de cuál trae más visitas.',`<div class="rw-tw" tabindex="0" role="region" aria-label="Tabla de anuncios"><table><thead><tr><th scope="col">Origen / campaña / anuncio</th><th scope="col">Visitas</th><th scope="col">Bajaron</th><th scope="col">Precios</th><th scope="col">Demo</th><th scope="col">WhatsApp</th><th scope="col">Agendar</th><th scope="col">Agendaron</th><th scope="col">Tiempo</th></tr></thead><tbody>${d.anuncios.map(a=>`<tr><td>${esc(a.origen)}</td><td>${a.visitas}</td><td>${pct(a.bajo,a.visitas)}</td><td>${pct(a.precios,a.visitas)}</td><td>${a.demo}</td><td>${a.whatsapp}</td><td>${a.agendar}</td><td>${a.agendo}</td><td>${seg(a.segundos)}</td></tr>`).join('')}</tbody></table></div>`)+
+  '<div style="height:12px"></div>'+card('Últimas visitas paso a paso','Toca una para ver su recorrido.',d.ultimas.map(v=>`<details class="rw-v"><summary>${esc(new Date(v.inicio).toLocaleString('es-CL',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(v.origen)} · ${esc(v.dispositivo||'')} · ${seg(v.segundos)}${v.agendo?' · <b>Agendó</b>':''}</summary><ol>${(v.pasos||[]).map(p=>`<li>${seg(p.t)}: ${esc(paso(p))}</li>`).join('')}</ol></details>`).join(''));
+}
+let pedido=0;
+async function cargar(){
+  const yo=++pedido, o=$('fOrigen').value;
+  try{
+    const r=await fetch('/api/recorrido?dias='+$('fDias').value+(o?'&origen='+encodeURIComponent(o):''),{headers:await opsAuthHeaders()});
+    const d=await r.json(); if(yo!==pedido) return; if(!r.ok) throw new Error(d.error||r.status);
+    $('fOrigen').innerHTML='<option value="">Todos</option>'+[...new Set(d.origenes.concat(o||[]))].map(x=>`<option${x===o?' selected':''}>${esc(x)}</option>`).join('');
+    pintar(d);
+  }catch(e){ if(yo===pedido) $('rw').innerHTML='<div class="ops-empty"><div class="ops-empty-text">No se pudo cargar: '+esc(e.message)+'.</div></div>'; }
+}
+(async()=>{ const s=await opsRequireAuth(); if(!s) return; opsInitNav(); $('fDias').onchange=$('fOrigen').onchange=cargar; cargar(); })();
+</script>
+<script src="/shared/analytics.js"></script>
+</body>
+</html>
