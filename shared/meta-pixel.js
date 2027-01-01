@@ -13,7 +13,7 @@
 
   // Identificador del conjunto de datos en Meta (Administrador de eventos). Es público.
   // Vacío = no se carga nada de Meta ni se muestra el aviso.
-  var PIXEL_ID = '';
+  var PIXEL_ID = '1488223756209461';
 
   var HOSTS = ['horizonweb.cl', 'www.horizonweb.cl'];
   var K_ORIGEN = 'hz_origen', K_PERMISO = 'hz_medicion';
