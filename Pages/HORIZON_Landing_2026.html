@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HORIZON — Sistemas digitales para negocios · Rancagua</title>
-<meta name="description" content="No vendemos páginas web. Diseñamos el sistema digital que capta, atiende y vende por tu negocio. Consultoría de Arquitectura Digital · Rancagua, Chile.">
+<title>HORIZON · Tu WhatsApp responde y agenda | Kinesiología, estética y dental en Rancagua</title>
+<meta name="description" content="Un asistente que contesta tu WhatsApp y toma la hora mientras atiendes. Para centros de kinesiología, estética y dental en Rancagua y Machalí. Desde $290.000.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://horizonweb.cl/">
-<meta property="og:title" content="HORIZON — Consultoría de Arquitectura Digital">
-<meta property="og:description" content="No vendemos páginas web. Diseñamos el sistema digital que capta, atiende y vende por tu negocio. Rancagua, Chile.">
+<meta property="og:title" content="HORIZON · Mientras atiendes, tu WhatsApp responde y agenda">
+<meta property="og:description" content="Un asistente que contesta tu WhatsApp y toma la hora mientras atiendes. Para centros de kinesiología, estética y dental en Rancagua y Machalí. Desde $290.000.">
 <meta property="og:image" content="https://horizonweb.cl/Identidad/og-image.png">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HORIZON — Consultoría de Arquitectura Digital">
-<meta name="twitter:description" content="No vendemos páginas web. Diseñamos el sistema digital que capta, atiende y vende por tu negocio.">
+<meta name="twitter:title" content="HORIZON · Mientras atiendes, tu WhatsApp responde y agenda">
+<meta name="twitter:description" content="Un asistente que contesta tu WhatsApp y toma la hora mientras atiendes. Para centros de kinesiología, estética y dental en Rancagua y Machalí. Desde $290.000.">
 <meta name="twitter:image" content="https://horizonweb.cl/Identidad/og-image.png">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFBF6">
@@ -106,10 +106,16 @@ a { color: inherit; }
 .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .hero .wrap { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
 .hero h1 { font-weight: 800; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 24px; }
-.hero h1 .line { display: block; overflow: hidden; padding-bottom: .08em; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.12em; }
 .hero h1 .line > span { display: inline-block; }
+.hero h1 .line > .g { padding-bottom: .16em; margin-bottom: -.16em; }
 .hero .lead { max-width: 40ch; }
 .hero .lead strong { color: var(--ink); font-weight: 700; }
+.para { margin-bottom: 22px; }
+.para p { font-size: 15px; color: var(--ink2); max-width: 46ch; } .para strong { color: var(--ink); }
+.para div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.para button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.para button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
 .trust { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 26px; font-size: 13px; color: var(--ink2); }
 .trust span { display: inline-flex; align-items: center; gap: 7px; }
@@ -118,7 +124,7 @@ a { color: inherit; }
 /* Escena de producto */
 .scene { position: relative; height: 560px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
-.chat { position: absolute; left: 0; top: 34px; width: 84%; padding: 18px; }
+.chat { position: absolute; left: 0; top: 54px; width: 84%; padding: 18px; }
 .chat-h { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .avatar { width: 38px; height: 38px; border-radius: 12px; background: var(--peach); display: grid; place-items: center; color: #9A3D06; }
 .avatar .ico { width: 20px; height: 20px; }
@@ -370,6 +376,9 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 @media (max-width: 760px) {
   .nav, .header .btn-acc { display: none; }
   .menu-btn { display: grid; }
+  .hero h1 { font-size: clamp(32px, 9.4vw, 44px); margin-bottom: 18px; }
+  .para { margin-bottom: 18px; }
+  .cta-row { margin-top: 24px; }
   .cta-row .btn { width: 100%; justify-content: space-between; }
   .cta-row .btn-ghost { justify-content: center; }
   .trust { flex-direction: column; gap: 10px; padding-right: 64px; }
@@ -493,10 +502,10 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
   <div class="wrap">
     <a href="/" class="logo" aria-label="HORIZON, inicio"><img src="/Identidad/Logo%20HORIZON.svg" alt="HORIZON" width="140" height="27"></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#sistema">Sistema</a>
-      <a href="#planes">Planes</a>
-      <a href="#proceso">Proceso</a>
+      <a href="#sistema">Cómo funciona</a>
       <a href="#casos">Casos</a>
+      <a href="#planes">Precios</a>
+      <a href="#proceso">Proceso</a>
       <a href="#faq">Preguntas</a>
     </nav>
     <a href="/agendar" class="btn btn-acc" data-origin="nav">Diagnóstico gratis</a>
@@ -504,12 +513,12 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
   </div>
 </header>
 <div class="drawer" id="drawer">
-  <a href="#sistema">Sistema</a>
-  <a href="#planes">Planes</a>
-  <a href="#proceso">Proceso</a>
+  <a href="#sistema">Cómo funciona</a>
   <a href="#casos">Casos</a>
+  <a href="#planes">Precios</a>
+  <a href="#proceso">Proceso</a>
   <a href="#faq">Preguntas</a>
-  <a href="/agendar" class="btn btn-acc" data-origin="nav-mobile">Quiero mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
+  <a href="/agendar" class="btn btn-acc" data-origin="nav-mobile">Agendar mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
 </div>
 
 <main id="main">
@@ -518,54 +527,84 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <section class="hero">
   <div class="wrap">
     <div>
+      <div class="para" data-intro>
+        <p id="paraQuien"><strong>Para dueñas y dueños de centros que atienden con hora en Rancagua y Machalí.</strong> Elige el tuyo:</p>
+        <div role="group" aria-labelledby="paraQuien" id="rubros">
+          <button type="button" data-rubro="kine" aria-pressed="true">Kinesiología</button>
+          <button type="button" data-rubro="estetica" aria-pressed="false">Estética</button>
+          <button type="button" data-rubro="dental" aria-pressed="false">Dental</button>
+        </div>
+      </div>
       <h1>
-        <span class="line"><span>Esta noche,</span></span>
-        <span class="line"><span>5 clientes te escriben.</span></span>
-        <span class="line"><span class="g">Tu sistema les responde.</span></span>
+        <span class="line"><span>Mientras atiendes,</span></span>
+        <span class="line"><span>tu WhatsApp responde</span></span>
+        <span class="line"><span class="g">y agenda la hora.</span></span>
       </h1>
-      <p class="lead" data-intro>La mayoría de los negocios no pierde clientes por su producto. Los pierde porque <strong>no tiene un sistema que responda a tiempo.</strong></p>
+      <p class="lead" data-intro><strong data-t="escena">Son las 21:40, estás cenando y un paciente pregunta si tienes hora para mañana.</strong> HORIZON instala en tu centro un asistente que le contesta con tus precios y le toma la hora.</p>
       <div class="cta-row" data-intro>
-        <a href="/agendar" class="btn btn-acc" data-origin="hero">Quiero mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
-        <a href="#calculadora" class="btn btn-ghost">Calcular cuánto estoy perdiendo</a>
+        <a href="/agendar" class="btn btn-acc" data-origin="hero">Agendar mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="/demo/kine" class="btn btn-ghost" data-demo data-origin="hero-demo">Ver cómo contesta</a>
       </div>
       <div class="trust" data-intro>
-        <span><svg class="ico"><use href="#i-check"/></svg>Diagnóstico gratis de 30 min</span>
-        <span><svg class="ico"><use href="#i-check"/></svg>Primer mes incluido</span>
-        <span><svg class="ico"><use href="#i-check"/></svg>Instalación presencial</span>
+        <span><svg class="ico"><use href="#i-check"/></svg>Conversas 30 minutos con Benja</span>
+        <span><svg class="ico"><use href="#i-check"/></svg>Desde $290.000, primer mes incluido</span>
+        <span><svg class="ico"><use href="#i-check"/></svg>Se instala en tu local</span>
       </div>
     </div>
 
-    <div class="scene" aria-label="Ejemplo de un agente HORIZON respondiendo por WhatsApp">
+    <div class="scene" aria-label="Ejemplo del asistente de HORIZON respondiendo por WhatsApp">
       <div class="card chat" data-intro>
         <div class="chat-h">
           <span class="avatar"><svg class="ico"><use href="#i-store"/></svg></span>
-          <div><strong>Barbería Centro</strong><small><i></i>Agente HORIZON · en línea 24/7</small></div>
+          <div><strong data-t="negocio">Kine Movimiento</strong><small><i></i>Asistente HORIZON · contesta 24/7</small></div>
           <span class="demo-badge">Ejemplo</span>
         </div>
         <div class="msgs" id="msgs">
-          <div class="msg in">Hola, ¿tienen hora para hoy en la tarde?<time>22:47</time></div>
-          <div class="msg out">¡Hola Matías! Tengo 17:30 o 19:00 con Nico. ¿Cuál te acomoda?<time>22:47</time></div>
-          <div class="msg in">19:00 porfa<time>22:48</time></div>
+          <div class="msg in"><span data-t="m1">Hola, ¿tienen hora para mañana?</span><time data-t="h1">21:40</time></div>
+          <div class="msg out"><span data-t="m2">¡Hola! La sesión cuesta $18.000. Mañana tengo a las 11:00 o a las 18:15. ¿Cuál te acomoda?</span><time data-t="h1">21:40</time></div>
+          <div class="msg in"><span data-t="m3">18:15 porfa</span><time data-t="h2">21:41</time></div>
           <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="msg out">Listo, quedaste agendado. Te llega un recordatorio 1 hora antes.<time>22:48</time></div>
+          <div class="msg out"><span data-t="m4">Listo, tu hora quedó tomada para mañana a las 18:15.</span><time data-t="h2">21:41</time></div>
         </div>
       </div>
       <div class="card chip chip-cal" data-intro>
         <span class="ic"><svg class="ico"><use href="#i-calendar"/></svg></span>
-        <div><small>Agenda</small><strong>Reserva confirmada · 19:00</strong></div>
+        <div><small>Agenda</small><strong data-t="reserva">Hora tomada · 18:15</strong></div>
       </div>
       <div class="card chip chip-lead" data-intro>
         <span class="ic"><svg class="ico"><use href="#i-user-plus"/></svg></span>
-        <div><small>CRM</small><strong>Nuevo cliente registrado</strong></div>
+        <div><small>Tu panel</small><strong>Consulta anotada</strong></div>
       </div>
       <div class="card metric" data-intro>
-        <small>Reservas fuera de horario</small>
+        <small>Ejemplo · de noche</small>
         <div class="big">12<span>esta semana</span></div>
         <div class="bars" id="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:100%"></i></div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+// Habla el idioma de cada rubro. Entra por ?rubro=, por el nombre del anuncio (utm_content=kine-…) o por el botón.
+(function () {
+  var R = {
+    kine: { h1: '21:40', h2: '21:41', escena: 'Son las 21:40, estás cenando y un paciente pregunta si tienes hora para mañana.', negocio: 'Kine Movimiento', m1: 'Hola, ¿tienen hora para mañana?', m2: '¡Hola! La sesión cuesta $18.000. Mañana tengo a las 11:00 o a las 18:15. ¿Cuál te acomoda?', m3: '18:15 porfa', m4: 'Listo, tu hora quedó tomada para mañana a las 18:15.', reserva: 'Hora tomada · 18:15', p1: '¿Atienden a domicilio en Machalí?', p2: 'Sí, la sesión a domicilio cuesta $28.000 y dura 45 minutos. ¿Te muestro las horas de esta semana?' },
+    estetica: { h1: '16:20', h2: '16:21', escena: 'Estás con una clienta, tienes las manos ocupadas y otra pregunta si queda hora para el viernes.', negocio: 'Studio Lumière', m1: 'Hola, ¿queda hora el viernes para lifting de pestañas?', m2: '¡Hola! El lifting cuesta $18.000 y dura 60 minutos. El viernes tengo a las 12:00 o a las 17:00. ¿Cuál prefieres?', m3: 'A las 17:00', m4: 'Listo, tu hora quedó tomada para el viernes a las 17:00.', reserva: 'Hora tomada · 17:00', p1: '¿Cuánto cuestan las uñas acrílicas?', p2: 'Cuestan $25.000 y toman 2 horas. ¿Te muestro las horas de esta semana?' },
+    dental: { h1: '11:05', h2: '11:06', escena: 'Tienes a un paciente en el sillón y el teléfono suena por tercera vez.', negocio: 'Clínica Dental Sonríe', m1: 'Hola, quiero una limpieza, ¿tienen hora esta semana?', m2: '¡Hola! La limpieza cuesta $30.000 y dura 45 minutos. El jueves tengo a las 10:00 o a las 16:30. ¿Cuál te acomoda?', m3: 'Jueves 16:30', m4: 'Listo, tu hora quedó tomada para el jueves a las 16:30.', reserva: 'Hora tomada · 16:30', p1: '¿Cuánto cuesta la evaluación?', p2: 'Cuesta $10.000, dura 30 minutos e incluye el plan de tratamiento. ¿Te muestro las horas de esta semana?' }
+  };
+  var qs = new URLSearchParams(location.search), botones = document.querySelectorAll('#rubros button');
+  function poner(k) {
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = R[k][el.dataset.t]; });
+    document.querySelectorAll('[data-demo]').forEach(function (el) { el.href = '/demo/' + k; });
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.rubro === k); });
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { poner(b.dataset.rubro); }); });
+  var pedido = (qs.get('rubro') || qs.get('utm_content') || '').toLowerCase().normalize('NFD').replace(/[^a-z-]/g, '').split('-')[0];
+  if (pedido === 'kinesiologia') pedido = 'kine';
+  function aplicar() { if (R.hasOwnProperty(pedido) && pedido !== 'kine') poner(pedido); }
+  aplicar(); document.addEventListener('DOMContentLoaded', aplicar); // el resto de la página aún no existe en la primera pasada
+})();
+</script>
 
 <!-- PLATAFORMAS -->
 <section class="stack" aria-label="Plataformas">
@@ -598,37 +637,37 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
     <aside class="problem-art calc" id="calculadora" data-reveal aria-labelledby="calcTitle">
       <div class="calc-head">
         <span class="ic t-peach"><svg class="ico"><use href="#i-panel"/></svg></span>
-        <div><h3 id="calcTitle">¿Cuánto se te escapa al mes?</h3><p>Mueve los valores con los números de tu negocio.</p></div>
+        <div><h3 id="calcTitle">¿Cuánto se te escapa al mes?</h3><p>Muévelo con los números de tu centro.</p></div>
       </div>
       <div class="calc-field">
-        <label for="cQ">Consultas por semana <output id="oQ">40</output></label>
+        <label for="cQ">Personas que te escriben por semana <output id="oQ">40</output></label>
         <input type="range" id="cQ" min="5" max="200" step="5" value="40">
       </div>
       <div class="calc-field">
-        <label for="cP">Sin respuesta a tiempo <output id="oP">30%</output></label>
+        <label for="cP">Las que quedan sin respuesta a tiempo <output id="oP">30%</output></label>
         <input type="range" id="cP" min="5" max="80" step="5" value="30">
       </div>
       <div class="calc-field">
-        <label for="cT">Ticket promedio <output id="oT">$15.000</output></label>
-        <input type="range" id="cT" min="5000" max="300000" step="5000" value="15000">
+        <label for="cT">Lo que cobras por atención <output id="oT">$20.000</output></label>
+        <input type="range" id="cT" min="5000" max="300000" step="5000" value="20000">
       </div>
       <div class="calc-result" aria-live="polite">
-        <div><small>Consultas perdidas/mes</small><b id="rQ">52</b></div>
-        <div><small>Ventas perdidas/mes</small><b id="rV">$234.000</b></div>
+        <div><small>Sin respuesta al mes</small><b id="rQ">52</b></div>
+        <div><small>Podrías perder al mes</small><b id="rV">$311.760</b></div>
       </div>
-      <p class="calc-note">Supuesto conservador: 3 de cada 10 consultas terminan en compra. En el diagnóstico lo calculamos con tus datos reales.</p>
-      <a href="/agendar" class="btn btn-acc" data-origin="calculadora">Quiero recuperar esas ventas <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <p class="calc-note">Es una estimación que supone que 3 de cada 10 personas que preguntan toman la hora. En el diagnóstico la hacemos con tus datos.</p>
+      <a href="/agendar" class="btn btn-acc" data-origin="calculadora">Revisar mis números <svg class="ico"><use href="#i-arrow"/></svg></a>
     </aside>
 
     <div>
-      <span class="eyebrow" data-reveal>Diagnóstico actual</span>
-      <h2 class="h2" style="margin:18px 0 20px" data-reveal>¿Estás perdiendo clientes <span class="g">sin darte cuenta?</span></h2>
-      <p class="lead" style="margin-bottom:36px" data-reveal>La mayoría de los negocios no falla por su producto. Falla porque no tiene un sistema que lo soporte.</p>
+      <span class="eyebrow" data-reveal>Tu día a día</span>
+      <h2 class="h2" style="margin:18px 0 20px" data-reveal>Tu centro depende de que <span class="g">tú contestes el teléfono.</span></h2>
+      <p class="lead" style="margin-bottom:36px" data-reveal>Aprendiste a atender personas y terminaste también de recepcionista. Estas cuatro escenas se repiten en los centros que trabajan con hora.</p>
       <div class="pains" data-stagger>
-        <article class="pain"><span class="ic t-peach"><svg class="ico"><use href="#i-moon-msg"/></svg></span><div><h3>Clientes sin respuesta</h3><p>El cliente de hoy no espera. Cinco minutos sin respuesta y el interés desaparece. No es falta de producto: es falta de sistema.</p></div></article>
-        <article class="pain"><span class="ic t-rose"><svg class="ico"><use href="#i-hourglass"/></svg></span><div><h3>Interesados que se enfrían</h3><p>Sin seguimiento automático, el interés se evapora. La intención de compra tiene fecha de vencimiento y no avisa cuando vence.</p></div></article>
-        <article class="pain"><span class="ic t-lilac"><svg class="ico"><use href="#i-eye-off"/></svg></span><div><h3>Invisible en lo digital</h3><p>¿Cuántas personas buscaron hoy lo que tú ofreces? Si Google y las IAs no te muestran, esos clientes no existen para ti.</p></div></article>
-        <article class="pain"><span class="ic t-mint"><svg class="ico"><use href="#i-juggle"/></svg></span><div><h3>El dueño es el sistema</h3><p>Respondes mensajes, coordinas horas, atiendes consultas. Si tú no estás, el negocio tampoco. Eso no es escalar: es desgaste acumulado.</p></div></article>
+        <article class="pain"><span class="ic t-peach"><svg class="ico"><use href="#i-moon-msg"/></svg></span><div><h3>Preguntan de noche</h3><p>Te escriben a las 21:40. Si contestas al otro día, esa persona puede haber tomado hora en otro centro.</p></div></article>
+        <article class="pain"><span class="ic t-rose"><svg class="ico"><use href="#i-juggle"/></svg></span><div><h3>Suena mientras atiendes</h3><p>Estás en plena atención y entra un mensaje. Si lo contestas, interrumpes a quien tienes al frente, y si lo dejas, se te puede olvidar.</p></div></article>
+        <article class="pain"><span class="ic t-lilac"><svg class="ico"><use href="#i-calendar"/></svg></span><div><h3>Dos personas llegan a la misma hora</h3><p>Las horas están repartidas entre el chat, un cuaderno y tu memoria, así que un cruce es cosa de tiempo.</p></div></article>
+        <article class="pain"><span class="ic t-mint"><svg class="ico"><use href="#i-eye-off"/></svg></span><div><h3>Te buscan y no te encuentran</h3><p>Con la ficha de Google incompleta y sin web, a quien busca un centro en Rancagua le cuesta llegar al tuyo.</p></div></article>
       </div>
     </div>
   </div>
@@ -638,94 +677,45 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <section class="sec system" id="sistema">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow" data-reveal>Nuestra solución</span><h2 class="h2" data-reveal>Infraestructura que <span class="g">trabaja sola.</span></h2></div>
-      <p class="lead" data-reveal>Web, WhatsApp, CRM e IA conectados en un solo sistema que capta, responde y agenda aunque no estés. Todo conversa entre sí.</p>
+      <div><span class="eyebrow" data-reveal>Cómo funciona</span><h2 class="h2" data-reveal>Un asistente que contesta <span class="g">y toma la hora por ti.</span></h2></div>
+      <p class="lead" data-reveal>Lo instalamos en tu WhatsApp, con una web y tu ficha de Google ordenada para que te encuentren. Cada persona que pregunta queda anotada en una pantalla que ves desde el celular.</p>
     </div>
     <div class="bento" data-stagger>
       <article class="pillar p-agent">
         <span class="ic t-peach"><svg class="ico"><use href="#i-agent"/></svg></span>
-        <h3>Agente de IA 24/7</h3>
-        <p>Atiende, califica y agenda por WhatsApp, Instagram y web a cualquier hora. Tú solo ves los resultados.</p>
+        <h3>Contesta tu WhatsApp a cualquier hora</h3>
+        <p>Responde con tus servicios, tus precios y tus horarios. Si la conversación necesita a una persona, te avisa con un resumen.</p>
         <div class="mini mini-chat">
-          <div class="msg in">¿Hacen envíos a Machalí?</div>
-          <div class="msg out">Sí, el mismo día si pides antes de las 15:00. ¿Te mando el catálogo?</div>
+          <div class="msg in" data-t="p1">¿Atienden a domicilio en Machalí?</div>
+          <div class="msg out" data-t="p2">Sí, la sesión a domicilio cuesta $28.000 y dura 45 minutos. ¿Te muestro las horas de esta semana?</div>
         </div>
       </article>
       <article class="pillar p-flow">
         <span class="ic t-lilac"><svg class="ico"><use href="#i-flow"/></svg></span>
-        <h3>Automatización de procesos</h3>
-        <p>Captura, seguimiento y cierre coordinados sin intervención manual. Menos errores, menos tiempo perdido.</p>
-        <ol class="mini flow-steps" aria-label="Flujo: nuevo lead, responde la IA, agenda, CRM">
-          <li class="t-peach"><svg class="ico"><use href="#i-user-plus"/></svg><span>Nuevo lead</span></li>
-          <li class="t-rose"><svg class="ico"><use href="#i-agent"/></svg><span>Responde IA</span></li>
-          <li class="t-lilac"><svg class="ico"><use href="#i-calendar"/></svg><span>Agenda</span></li>
-          <li class="t-mint"><svg class="ico"><use href="#i-panel"/></svg><span>CRM</span></li>
+        <h3>Toma la hora en la misma conversación</h3>
+        <p>La persona elige entre los horarios que tienes libres y la hora queda anotada en tu agenda.</p>
+        <ol class="mini flow-steps" aria-label="Pasos: te escriben, el asistente contesta, toma la hora y tú la ves">
+          <li class="t-peach"><svg class="ico"><use href="#i-user-plus"/></svg><span>Te escriben</span></li>
+          <li class="t-rose"><svg class="ico"><use href="#i-agent"/></svg><span>Contesta</span></li>
+          <li class="t-lilac"><svg class="ico"><use href="#i-calendar"/></svg><span>Toma la hora</span></li>
+          <li class="t-mint"><svg class="ico"><use href="#i-panel"/></svg><span>Tú la ves</span></li>
         </ol>
       </article>
       <article class="pillar p-panel">
         <span class="ic t-rose"><svg class="ico"><use href="#i-panel"/></svg></span>
-        <h3>Panel de rendimiento en tiempo real</h3>
-        <p>Sabes cuántos interesados tienes, en qué etapa están y dónde se caen. Decisiones con datos, no con intuición.</p>
-        <div class="mini funnel" aria-label="Ejemplo de embudo semanal">
-          <div class="f-row"><span>Consultas</span><i style="--w:100%"></i><b>48</b></div>
-          <div class="f-row"><span>Respondidas</span><i style="--w:96%"></i><b>46</b></div>
-          <div class="f-row"><span>Agendadas</span><i style="--w:44%"></i><b>21</b></div>
-          <div class="f-row"><span>Ventas</span><i style="--w:18%"></i><b>9</b></div>
-          <p class="f-note">Embudo semanal de ejemplo</p>
+        <h3>Ves todo en una pantalla</h3>
+        <p>Sabes cuántas personas preguntaron, cuántas tomaron hora y cuáles quedaron a medio camino.</p>
+        <div class="mini funnel" aria-label="Semana de ejemplo">
+          <div class="f-row"><span>Preguntaron</span><i style="--w:100%"></i><b>48</b></div>
+          <div class="f-row"><span>Con respuesta</span><i style="--w:96%"></i><b>46</b></div>
+          <div class="f-row"><span>Tomaron hora</span><i style="--w:44%"></i><b>21</b></div>
+          <p class="f-note">Semana de ejemplo</p>
         </div>
       </article>
       <article class="pillar p-cta">
-        <div><span class="eyebrow" style="color:#C9C3D6">Datos de ejemplo</span><p class="h3" style="margin-top:16px">Mira un sistema funcionando en un negocio como el tuyo.</p></div>
-        <div><p style="margin-bottom:20px">Pruébalo tú: es una demo de kinesiología con datos de ejemplo.</p><a href="/demo/kine" class="btn btn-acc" data-origin="sistema">Ver uno funcionando <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        <div><span class="eyebrow" style="color:#C9C3D6">Demo abierta</span><p class="h3" style="margin-top:16px">Escríbele como si fueras tu cliente.</p></div>
+        <div><p style="margin-bottom:20px">Es un centro inventado, con precios de ejemplo. Pregúntale por una hora y mira qué contesta.</p><a href="/demo/kine" class="btn btn-acc" data-demo data-origin="sistema">Probar la demo <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- PLANES -->
-<section class="sec" id="planes">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow" data-reveal>La inversión</span><h2 class="h2" data-reveal>Un sistema, <span class="g">dos niveles.</span></h2></div>
-      <p class="lead" data-reveal>Pago único de implementación y mensualidad desde el mes 2. El primer mes va incluido, los meses 2 y 3 se pagan y después sigues mes a mes.</p>
-    </div>
-    <p class="swipe-hint">Desliza para ver los 2 packs →</p>
-    <div class="plans" id="plansRail" data-stagger>
-      <a class="plan c1" href="/terreno/esencial">
-        <span class="badge"><svg class="ico"><use href="#i-agent"/></svg></span>
-        <span class="tag">Pack Esencial</span><h3>Contesta y agenda</h3>
-        <p class="desc">Ninguna consulta sin respuesta, y la hora queda agendada aunque estés atendiendo.</p>
-        <p class="price">$290.000</p><p class="terms">CLP + boleta · 2–3 semanas<br>$99.000/mes desde el mes 2</p>
-        <ul><li><svg class="ico"><use href="#i-check"/></svg>Página web + Google Business</li><li><svg class="ico"><use href="#i-check"/></svg>Agente IA en WhatsApp: responde 24/7 y agenda</li><li><svg class="ico"><use href="#i-check"/></svg>Panel con cada consulta, hora y pedido</li></ul>
-        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="plan c4" href="/terreno/pro">
-        <span class="badge"><svg class="ico"><use href="#i-spark"/></svg></span>
-        <span class="tag">Pack Pro</span><h3>Contesta, agenda y hace volver</h3>
-        <p class="desc">Además, el sistema recuerda las horas y sigue a quien preguntó y no agendó.</p>
-        <p class="price">$490.000</p><p class="terms">CLP + boleta · 3–4 semanas<br>$199.000/mes desde el mes 2</p>
-        <ul><li><svg class="ico"><use href="#i-check"/></svg>Todo lo del Esencial</li><li><svg class="ico"><use href="#i-check"/></svg>Seguimiento, recordatorios y reactivación de clientes</li><li><svg class="ico"><use href="#i-check"/></svg>Historial de cada cliente y tablero de resultados</li></ul>
-        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
-    <div class="dots" data-rail="plansRail" aria-hidden="true"><i class="on"></i><i></i></div>
-    <p class="plans-note" data-reveal><svg class="ico"><use href="#i-gift"/></svg><span>Precios en CLP + boleta de honorarios. En el Pro, el seguimiento y la reactivación se activan por etapas: la fecha queda escrita en tu propuesta. <strong>Programa Fundadores:</strong> mismo precio, segundo mes sin costo y mensualidad congelada por 12 meses. ¿Necesitas algo más grande? Lo cotizamos después del diagnóstico.</span></p>
-  </div>
-</section>
-
-<!-- PROCESO -->
-<section class="sec system" id="proceso">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow" data-reveal>Cómo trabajamos</span><h2 class="h2" data-reveal>Del diagnóstico al <span class="g">sistema funcionando.</span></h2></div>
-      <p class="lead" data-reveal>Sin onboardings interminables. Primero escucho cómo funciona tu negocio; después construimos con propósito y sin sorpresas.</p>
-    </div>
-    <div class="steps" id="steps">
-      <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-ear"/></svg></span><span class="num">01</span><h3>Diagnóstico gratuito</h3><p>30 minutos para entender tu negocio real: qué está trabado, qué necesita y dónde está la oportunidad. Sin presentaciones ni presión.</p><span class="meta">30 min · Sin compromiso</span></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-blueprint"/></svg></span><span class="num">02</span><h3>Blueprint del sistema</h3><p>Diseñamos la arquitectura completa: qué construimos, en qué orden, con qué herramientas y por qué.</p><span class="meta">3–5 días hábiles</span></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-build"/></svg></span><span class="num">03</span><h3>Construcción</h3><p>Diseño, desarrollo, integraciones y pruebas. Ves el avance, y el sistema se entrega funcionando, no como promesa.</p><span class="meta">2–4 semanas según pack</span></div>
-      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="num">04</span><h3>Activación y soporte</h3><p>Lo instalo en persona y sale en vivo. El primer mes va incluido, los meses 2 y 3 se pagan y después sigues mes a mes.</p><span class="meta">Mensualidad desde el mes 2</span></div>
     </div>
   </div>
 </section>
@@ -734,26 +724,26 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <section class="sec" id="enfoque">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow" data-reveal>Nuestro enfoque</span><h2 class="h2" data-reveal>No vendemos piezas sueltas. <span class="g">Diseñamos sistemas.</span></h2></div>
-      <p class="lead" data-reveal>La mayoría vende una web por aquí y un Instagram por allá. Nosotros construimos la infraestructura que capta, atiende y convierte sin que tengas que intervenir en cada paso.</p>
+      <div><span class="eyebrow" data-reveal>La diferencia</span><h2 class="h2" data-reveal>Así cambia tu día <span class="g">cuando alguien más contesta.</span></h2></div>
+      <p class="lead" data-reveal>El trabajo es el mismo. Cambia quién contesta, quién anota la hora y dónde queda guardada.</p>
     </div>
     <div class="vs" data-stagger>
       <div class="vs-col vs-old">
-        <h3><svg class="ico" style="width:18px;height:18px"><use href="#i-x"/></svg>Sin sistema</h3>
+        <h3><svg class="ico" style="width:18px;height:18px"><use href="#i-x"/></svg>Hoy</h3>
         <ul class="vs-list">
-          <li><svg class="ico"><use href="#i-web"/></svg><div><strong>Sitio web</strong><small>Sin actualizar, nadie lo revisa</small></div><span class="state off">Offline</span></li>
-          <li><svg class="ico"><use href="#i-chat"/></svg><div><strong>WhatsApp</strong><small>14 mensajes sin responder</small></div><span class="state off">Offline</span></li>
-          <li><svg class="ico"><use href="#i-calendar"/></svg><div><strong>Agenda</strong><small>En papel o en la cabeza del dueño</small></div><span class="state off">Offline</span></li>
-          <li><svg class="ico"><use href="#i-layers"/></svg><div><strong>Datos de clientes</strong><small>Sin CRM, nada registrado</small></div><span class="state off">Offline</span></li>
+          <li><svg class="ico"><use href="#i-web"/></svg><div><strong>Google</strong><small>Ficha incompleta o sin web</small></div><span class="state off">A mano</span></li>
+          <li><svg class="ico"><use href="#i-chat"/></svg><div><strong>WhatsApp</strong><small>Contestas entre una atención y otra</small></div><span class="state off">A mano</span></li>
+          <li><svg class="ico"><use href="#i-calendar"/></svg><div><strong>Agenda</strong><small>En el chat, en un cuaderno o de memoria</small></div><span class="state off">A mano</span></li>
+          <li><svg class="ico"><use href="#i-layers"/></svg><div><strong>Quien preguntó</strong><small>Nadie lo anota</small></div><span class="state off">A mano</span></li>
         </ul>
       </div>
       <div class="vs-col vs-new">
         <h3><img src="/Identidad/Logo%20HORIZON.svg" alt="HORIZON">Sistema</h3>
         <ul class="vs-list">
-          <li><svg class="ico"><use href="#i-search"/></svg><div><strong>Captación</strong><small>Web, SEO local, Google y WhatsApp</small></div><span class="state on">Activo</span></li>
-          <li><svg class="ico"><use href="#i-agent"/></svg><div><strong>Respuesta con IA en segundos</strong><small>Responde, clasifica y califica</small></div><span class="state on">Activo</span></li>
-          <li><svg class="ico"><use href="#i-calendar"/></svg><div><strong>Agenda automática</strong><small>Confirma, recuerda y reagenda</small></div><span class="state on">Activo</span></li>
-          <li><svg class="ico"><use href="#i-panel"/></svg><div><strong>CRM y seguimiento</strong><small>Registra, analiza y convierte</small></div><span class="state on">Activo</span></li>
+          <li><svg class="ico"><use href="#i-search"/></svg><div><strong>Google</strong><small>Ficha ordenada y web con tus precios</small></div><span class="state on">Listo</span></li>
+          <li><svg class="ico"><use href="#i-agent"/></svg><div><strong>WhatsApp</strong><small>Contesta al momento, también de noche</small></div><span class="state on">Listo</span></li>
+          <li><svg class="ico"><use href="#i-calendar"/></svg><div><strong>Agenda</strong><small>La hora queda tomada y la ves en el celular</small></div><span class="state on">Listo</span></li>
+          <li><svg class="ico"><use href="#i-panel"/></svg><div><strong>Quien preguntó</strong><small>Queda en tu panel con su estado</small></div><span class="state on">Listo</span></li>
         </ul>
       </div>
     </div>
@@ -764,8 +754,8 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 <section class="sec system" id="casos">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow" data-reveal>Trabajo real</span><h2 class="h2" data-reveal>Sistemas en producción, <span class="g">no mockups.</span></h2></div>
-      <p class="lead" data-reveal>Proyectos construidos y desplegados para negocios reales.</p>
+      <div><span class="eyebrow" data-reveal>Trabajo real</span><h2 class="h2" data-reveal>Trabajos que <span class="g">puedes visitar hoy.</span></h2></div>
+      <p class="lead" data-reveal>El más parecido a tu centro es VitalKine, que atiende kinesiología a domicilio en Rancagua y recibe reservas desde su propia web.</p>
     </div>
     <div class="cases" id="casesRail" data-stagger>
       <!-- CASO · VitalKine -->
@@ -779,8 +769,8 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
         <div class="case-body">
           <span class="status on-air"><svg class="ico"><use href="#i-check"/></svg>En producción</span>
           <h3>VitalKine</h3><span class="sub">Web y reservas propias · Kinesiología</span>
-          <p>Sitio web a medida con sistema de reservas propio. Dominio propio, SSL, diseño mobile-first y SEO local configurado desde el primer día.</p>
-          <div class="tags"><span>HTML a medida</span><span>Reservas online</span><span>SEO local</span></div>
+          <p>Sus pacientes ven cada servicio y piden la hora en la misma web, desde el celular. La página está preparada para aparecer cuando alguien busca un kinesiólogo en Rancagua.</p>
+          <div class="tags"><span>Reservas en la web</span><span>Google en Rancagua</span><span>Hecha para celular</span></div>
           <a class="case-link" href="https://vitalkine.com" target="_blank" rel="noopener">Visitar vitalkine.com <svg class="ico"><use href="#i-ext"/></svg></a>
         </div>
       </article>
@@ -851,14 +841,65 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
   </div>
 </section>
 
+<!-- PLANES -->
+<section class="sec" id="planes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-reveal>Precios</span><h2 class="h2" data-reveal>Cuánto cuesta <span class="g">y qué recibes.</span></h2></div>
+      <p class="lead" data-reveal>Pagas la instalación una vez y la mensualidad desde el mes 2. <strong>Si al terminar el primer mes el asistente no te sirve, lo apagamos y no pagas los meses 2 y 3.</strong></p>
+    </div>
+    <p class="swipe-hint">Desliza para ver los 2 packs →</p>
+    <div class="plans" id="plansRail" data-stagger>
+      <a class="plan c1" href="/terreno/esencial">
+        <span class="badge"><svg class="ico"><use href="#i-agent"/></svg></span>
+        <span class="tag">Pack Esencial</span><h3>Contesta y agenda</h3>
+        <p class="desc">Tu WhatsApp contesta y toma la hora aunque estés atendiendo. Incluye tu web y tu ficha de Google.</p>
+        <p class="price">$290.000</p><p class="terms">CLP + boleta · 2–3 semanas<br>$99.000/mes desde el mes 2</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Página web + Google Business</li><li><svg class="ico"><use href="#i-check"/></svg>Asistente en WhatsApp: responde 24/7 y agenda</li><li><svg class="ico"><use href="#i-check"/></svg>Pantalla con cada consulta y cada hora</li></ul>
+        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="plan c4" href="/terreno/pro">
+        <span class="badge"><svg class="ico"><use href="#i-spark"/></svg></span>
+        <span class="tag">Pack Pro</span><h3>Contesta, agenda y hace volver</h3>
+        <p class="desc">Suma recordatorios de la hora y mensajes a quien preguntó y no agendó.</p>
+        <p class="price">$490.000</p><p class="terms">CLP + boleta · 3–4 semanas<br>$199.000/mes desde el mes 2</p>
+        <ul><li><svg class="ico"><use href="#i-check"/></svg>Todo lo del Esencial</li><li><svg class="ico"><use href="#i-check"/></svg>Seguimiento, recordatorios y reactivación de clientes</li><li><svg class="ico"><use href="#i-check"/></svg>Historial de cada cliente y tablero de resultados</li></ul>
+        <span class="more">Ver qué incluye <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+    <div class="dots" data-rail="plansRail" aria-hidden="true"><i class="on"></i><i></i></div>
+    <p class="plans-note" data-reveal><svg class="ico"><use href="#i-gift"/></svg><span>Precios en CLP + boleta de honorarios. En el Pro, el seguimiento y la reactivación se activan por etapas: la fecha queda escrita en tu propuesta. <strong>Programa Fundadores:</strong> mismo precio, segundo mes sin costo y mensualidad congelada por 12 meses. Si necesitas algo más grande, lo cotizamos después del diagnóstico.</span></p>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="sec system" id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-reveal>Cómo trabajamos</span><h2 class="h2" data-reveal>En pocas semanas, <span class="g">tu WhatsApp queda contestando.</span></h2></div>
+      <p class="lead" data-reveal>Soy Benja, de Rancagua. Hago el diagnóstico, armo tu sistema y lo instalo en tu local, así que siempre hablas conmigo.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-ear"/></svg></span><span class="num">01</span><h3>Conversamos 30 minutos</h3><p>Me cuentas cómo te piden hora tus clientes y calculamos cuántos se quedan sin respuesta.</p><span class="meta">30 min · Sin compromiso</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-blueprint"/></svg></span><span class="num">02</span><h3>Recibes el plan por escrito</h3><p>Dice qué se instala, cuánto cuesta y en qué plazo queda andando.</p><span class="meta">3–5 días hábiles</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-build"/></svg></span><span class="num">03</span><h3>Armo tu asistente</h3><p>Cargo tus servicios, tus precios y tus horarios, y vas viendo el avance.</p><span class="meta">2–4 semanas según pack</span></div>
+      <div class="step" data-reveal><span class="ic"><svg class="ico"><use href="#i-rocket"/></svg></span><span class="num">04</span><h3>Lo dejo andando en tu local</h3><p>Lo instalo en persona y durante el primer mes lo ajusto con las preguntas reales de tus clientes.</p><span class="meta">Mensualidad desde el mes 2</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="sec" id="faq">
   <div class="wrap faq-grid">
-    <div><span class="eyebrow" data-reveal>Preguntas frecuentes</span><h2 class="h2" style="margin-top:18px" data-reveal>Todo lo que <span class="g">necesitas saber.</span></h2><p class="lead" style="margin-top:18px" data-reveal>¿Otra duda? Escríbeme por WhatsApp y te respondo yo.</p></div>
+    <div><span class="eyebrow" data-reveal>Preguntas frecuentes</span><h2 class="h2" style="margin-top:18px" data-reveal>Antes de agendar, <span class="g">resuelve tus dudas.</span></h2><p class="lead" style="margin-top:18px" data-reveal>Si te queda otra, escríbeme por WhatsApp y te respondo yo.</p></div>
     <div class="faq" data-stagger>
+      <details><summary>¿Mis pacientes o clientes van a hablar con un robot?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>El asistente contesta precios y horarios, y toma la hora. Cuando la conversación necesita a una persona, te avisa por WhatsApp con un resumen para que sigas tú.</p></details>
+      <details><summary>¿Puede dar indicaciones de salud?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Lo configuramos para que no dé diagnósticos ni tratamientos. Esas preguntas las lleva a una hora de evaluación contigo.</p></details>
+      <details><summary>¿Tengo que saber de computación?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No. Yo lo instalo en tu local y tú ves las horas y las consultas en una pantalla, desde el celular.</p></details>
       <details><summary>¿Cuánto tiempo toma implementar el sistema?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>El Esencial toma de 2 a 3 semanas y el Pro de 3 a 4, desde el anticipo. Hay un cronograma de hitos claro desde el día 1, y la instalación final la hago yo mismo, en persona.</p></details>
-      <details><summary>¿Puedo partir solo con una página web?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No la vendemos suelta: una página que nadie contesta no te resuelve el problema. El Esencial ($290.000) trae la página, el agente que responde y agenda, y el panel. Si después quieres el Pro, pagas solo la diferencia de implementación.</p></details>
-      <details><summary>¿Puedo cancelar la mensualidad cuando quiera?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Desde el mes 4, sí: es mes a mes. El primer mes va incluido y los meses 2 y 3 son el compromiso inicial. Si al terminar el primer mes el agente no te sirve, lo apagamos y no pagas esos dos meses. La implementación no se reembolsa, porque cubre la construcción del sistema.</p></details>
+      <details><summary>¿Puedo partir solo con una página web?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>La página viene dentro del Esencial ($290.000), junto con el asistente que contesta y agenda, porque una web sin nadie que responda deja el problema igual. Si después quieres el Pro, pagas solo la diferencia de implementación.</p></details>
+      <details><summary>¿Puedo cancelar la mensualidad cuando quiera?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Desde el mes 4, sí: es mes a mes. El primer mes va incluido y los meses 2 y 3 son el compromiso inicial. Si al terminar el primer mes el asistente no te sirve, lo apagamos y no pagas esos dos meses. La implementación no se reembolsa, porque cubre la construcción del sistema.</p></details>
       <details><summary>¿Trabajan con negocios fuera de Rancagua?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Sí. El trabajo es remoto salvo la instalación final, y hemos trabajado con clientes en la Región de O'Higgins y Santiago. Rancagua es nuestra base, pero el servicio no tiene límite geográfico dentro de Chile.</p></details>
       <details><summary>¿Qué pasa si no estoy conforme con los resultados?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Cada pack incluye hasta 2 rondas de revisión por etapa. Si al final de la entrega algo no cumple lo acordado en el brief inicial, se corrige sin costo adicional. La propuesta deja por escrito exactamente qué se entrega.</p></details>
       <details><summary>¿El diagnóstico tiene algún costo?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No. El diagnóstico de 30 minutos es gratuito y sin compromiso. Es una conversación para entender tu negocio y ver si HORIZON es la solución correcta para ti.</p></details>
@@ -872,15 +913,15 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
     <div class="final-card">
       <div>
         <span class="eyebrow" data-reveal>El primer paso</span>
-        <h2 class="h2" style="margin-top:18px" data-reveal>Agenda el diagnóstico. Sal con un número.</h2>
-        <p class="lead" data-reveal>30 minutos, sin costo y sin compromiso. Calculamos cuántos clientes estás perdiendo por semana con los datos reales de tu negocio, no con generalidades.</p>
-        <a href="/agendar" class="btn btn-acc" data-origin="cta-seccion" data-reveal>Reservar mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <h2 class="h2" style="margin-top:18px" data-reveal>Revisemos cuántas horas se te escapan.</h2>
+        <p class="lead" data-reveal>Conversas 30 minutos conmigo por Google Meet, sin costo. Con tus números calculamos cuántas personas te escriben cada semana y se quedan sin respuesta.</p>
+        <a href="/agendar" class="btn btn-acc" data-origin="cta-seccion" data-reveal>Agendar mi diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="checks" data-stagger>
-        <li><span class="n">01</span><div><strong>Cómo llegan tus clientes</strong><small>Canales, calidad del flujo y puntos de contacto.</small></div></li>
-        <li><span class="n">02</span><div><strong>Dónde se pierden</strong><small>Fricciones, tiempo de respuesta y abandono.</small></div></li>
-        <li><span class="n">03</span><div><strong>Qué los hace decidir</strong><small>Proceso de compra, objeciones y conversión real.</small></div></li>
-        <li><span class="n">04</span><div><strong>Cómo mantenerlos</strong><small>Retención, recompra y experiencia posventa.</small></div></li>
+        <li><span class="n">01</span><div><strong>Cómo llegan tus clientes</strong><small>WhatsApp, Instagram, Google o recomendados.</small></div></li>
+        <li><span class="n">02</span><div><strong>Dónde se pierden</strong><small>Mensajes sin contestar y horas que no se concretan.</small></div></li>
+        <li><span class="n">03</span><div><strong>Qué conviene hacer primero</strong><small>Con tus números a la vista.</small></div></li>
+        <li><span class="n">04</span><div><strong>Si HORIZON te sirve</strong><small>Si no calza con tu centro, te lo digo.</small></div></li>
       </ul>
     </div>
   </div>
@@ -890,13 +931,13 @@ html.anim [data-intro], html.anim [data-reveal], html.anim [data-stagger] > * { 
 
 <footer>
   <div class="wrap">
-    <div><a href="/" class="logo"><img src="/Identidad/Logo%20HORIZON.svg" alt="HORIZON" width="124" height="24"></a><p>Consultoría de Arquitectura Digital<br>Rancagua, Chile · 2026</p></div>
-    <nav aria-label="Pie de página"><a href="#sistema">Sistema</a><a href="#planes">Planes</a><a href="#casos">Casos</a><a href="/recursos">Recursos</a><a href="/agendar">Agendar</a><a href="/privacidad">Privacidad</a></nav>
+    <div><a href="/" class="logo"><img src="/Identidad/Logo%20HORIZON.svg" alt="HORIZON" width="124" height="24"></a><p>Consultoría de Arquitectura Digital<br>Rancagua, Chile · 2027</p></div>
+    <nav aria-label="Pie de página"><a href="#sistema">Cómo funciona</a><a href="#casos">Casos</a><a href="#planes">Precios</a><a href="/recursos">Recursos</a><a href="/agendar">Agendar</a><a href="/privacidad">Privacidad</a></nav>
     <small>horizonweb.cl</small>
   </div>
 </footer>
 
-<a href="https://wa.me/56976962659?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20HORIZON" class="wa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a href="https://wa.me/56976962659?text=Hola%20Benja%2C%20tengo%20un%20centro%20y%20quiero%20saber%20c%C3%B3mo%20funciona%20HORIZON" class="wa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
 </a>
 
