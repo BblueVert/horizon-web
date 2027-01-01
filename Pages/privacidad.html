@@ -45,7 +45,7 @@ main { padding: calc(var(--header-h) + 32px) 0 72px; }
   <article class="wrap legal">
     <span class="eyebrow">Legal</span>
     <h1 class="h1">Política de Privacidad</h1>
-    <p class="upd">Última actualización: 19 de octubre de 2026</p>
+    <p class="upd">Última actualización: 1 de enero de 2027</p>
 
     <h2>Quiénes somos</h2>
     <p>HORIZON es una consultoría de arquitectura digital de Rancagua, Chile, a cargo de Benjamín Vera. Esta política explica qué datos recopilamos en <strong>horizonweb.cl</strong>, para qué los usamos y cómo puedes pedir que los corrijamos o borremos.</p>
@@ -74,8 +74,15 @@ main { padding: calc(var(--header-h) + 32px) 0 72px; }
       <li><strong>Google Calendar y Google Meet:</strong> para crear el evento del diagnóstico y enviarte la invitación.</li>
       <li><strong>n8n:</strong> automatización interna de avisos.</li>
       <li><strong>DeepSeek:</strong> genera la conclusión de los autodiagnósticos. Recibe solo los datos del negocio (nombre, rubro, comuna) y el resultado, nunca tu nombre, email ni teléfono.</li>
+      <li><strong>Meta:</strong> medición de anuncios, solo si la aceptas.</li>
       <li><strong>WhatsApp:</strong> si nos escribes o te contactamos por ese canal.</li>
     </ul>
+    <h2>Medición de anuncios</h2>
+    <p>Si llegas desde un anuncio, guardamos su nombre mientras navegas y lo anotamos junto a tu solicitud si agendas. Así sabemos qué anuncio te trajo.</p>
+    <p>Además, <strong>solo si aceptas</strong>, usamos el píxel de Meta en la página principal, en la de agendar y en esta. Le informa a Meta qué página viste, si abriste nuestro WhatsApp o si agendaste, junto con datos técnicos como tu dirección IP, tu navegador y sus cookies. Meta puede relacionarlo con tu cuenta de Facebook o Instagram. No le enviamos tu nombre, email, teléfono ni lo que escribes en los formularios.</p>
+    <p>Puedes cambiar tu decisión cuando quieras.</p>
+    <p><button type="button" class="btn btn-ghost" id="btnMedicion" hidden>Cambiar mi decisión</button></p>
+
 
     <h2>Uso de Google Calendar</h2>
     <div class="note">HORIZON se conecta solo a su <strong>propio</strong> Google Calendar para crear el evento de tu diagnóstico, con el link de Google Meet, y enviarte la invitación a tu email. No pedimos acceso a tu cuenta de Google ni leemos tu calendario, tus correos ni ningún otro dato de tu cuenta.</div>
@@ -99,5 +106,13 @@ main { padding: calc(var(--header-h) + 32px) 0 72px; }
 </footer>
 <!-- Vercel Web Analytics -->
 <script src="/shared/analytics.js"></script>
+<!-- Origen del anuncio + píxel de Meta (con permiso) -->
+<script src="/shared/meta-pixel.js"></script>
+<script>
+(function () {
+  var b = document.getElementById('btnMedicion');
+  if (b && window.hzMedir && window.hzMedir.activo) { b.hidden = false; b.addEventListener('click', window.hzMedir.cambiarPermiso); }
+})();
+</script>
 </body>
 </html>

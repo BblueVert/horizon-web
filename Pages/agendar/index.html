@@ -299,6 +299,8 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="/shared/hz-motion.js" defer></script>
+<!-- Origen del anuncio + píxel de Meta (con permiso) -->
+<script src="/shared/meta-pixel.js"></script>
 <script>
 (function () {
   'use strict';
@@ -415,7 +417,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
 
   // ── Viene de una propuesta (?plan=…&source=…): ya está calificado ──
   var qp = new URLSearchParams(location.search);
-  window._source = qp.get('source') || '';
+  window._source = qp.get('source') || (window.hzMedir ? window.hzMedir.origen() : '');
   if (qp.get('plan')) {
     var sel = $('planSel');
     sel.value = qp.get('plan'); sel.disabled = true;
@@ -442,6 +444,7 @@ legend small { display: block; font-weight: 500; font-size: 13px; color: var(--i
            presupuesto: calif.presupuesto, volumen: calif.volumen, decisor: calif.decisor })
       .then(function (d) {
         var meet = d.meetLink || '';
+        if (window.hzMedir) window.hzMedir.evento('Schedule');
         setStatus(st, 'ok', meet ? 'Diagnóstico confirmado. Tu link de Meet: ' + meet : d.invitacion ? 'Diagnóstico confirmado. Te llega la confirmación por email.' : 'Diagnóstico agendado. Benja te confirma por WhatsApp.');
         try { sessionStorage.setItem('horizon_booking', JSON.stringify({ attendeeName: nombre, attendeeEmail: email, startTime: d.reunionFecha || selDate, meetLink: meet, invitacion: d.invitacion !== false, portalUrl: d.portalUrl || '' })); } catch (x) {}
         setTimeout(function () { location.href = '/booking-confirm'; }, 2200);

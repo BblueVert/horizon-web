@@ -293,6 +293,7 @@ function renderCard(lead){
   return `<div class="lead-card" onclick="openModal('${lead.id}')">
     <div class="lead-name">${esc(lead.nombre||'Sin nombre')}</div>
     <div class="lead-empresa">${esc(lead.empresa||lead.email||'—')}</div>
+    ${/^(meta|facebook|instagram|fb|ig)\b/i.test(lead.origen||'')?`<div class="lead-empresa">Anuncio: ${esc(lead.origen)}</div>`:''}
     <div class="lead-meta">
       ${lead.plan?`<span class="lead-plan-tag">${plan.label||lead.plan}</span>`:''}
       <span class="lead-price-tag">${price}</span>
