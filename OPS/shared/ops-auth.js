@@ -66,6 +66,12 @@ function opsToast(msg, type = 'success', ms = 2800) {
   setTimeout(() => t.remove(), ms);
 }
 
+// Solo deja pasar links http(s) o internos: bloquea javascript: y similares.
+function opsUrl(v) {
+  const u = String(v ?? '').trim();
+  return /^https?:\/\//i.test(u) || /^\/(?!\/)/.test(u) ? opsEsc(u) : '#';
+}
+
 // Escapa texto antes de meterlo en innerHTML.
 function opsEsc(v) {
   return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')

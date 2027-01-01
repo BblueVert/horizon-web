@@ -340,7 +340,7 @@ async function loadDashboard(){
     data = await r.json();
   }catch(e){
     document.getElementById('dashLoading').innerHTML =
-      `<span style="color:var(--red);font-family:var(--fm);font-size:12.5px;">Error: ${e.message}</span>`;
+      `<span style="color:var(--red);font-family:var(--fm);font-size:12.5px;">Error: ${opsEsc(e.message)}</span>`;
     return;
   }
 
@@ -375,8 +375,8 @@ async function loadDashboard(){
           <div class="sesion-mon">${MONTHS_SHORT[d.getMonth()]}</div>
         </div>
         <div class="sesion-info">
-          <div class="sesion-nombre">${r.nombre||'Sin nombre'}</div>
-          <div class="sesion-meta">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${PLANS[r.plan]?.label||r.plan||'—'}</div>
+          <div class="sesion-nombre">${opsEsc(r.nombre||'Sin nombre')}</div>
+          <div class="sesion-meta">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${opsEsc(PLANS[r.plan]?.label||r.plan||'—')}</div>
         </div>
         <span class="badge badge-orange" style="flex-shrink:0">Confirmada</span>
       </div>`;
@@ -392,8 +392,8 @@ async function loadDashboard(){
       return `<div class="act-item">
         <div class="act-dot" style="background:${dotColor}"></div>
         <div>
-          <div class="act-text"><strong>${l.nombre||'Lead'}</strong> · <span class="badge badge-${color||'gray'}">${STATUS_LABEL[l.status]||l.status}</span></div>
-          <div class="act-time">${relTime(l.updated_at)} · ${PLANS[l.plan]?.label||l.plan||'Sin plan'}</div>
+          <div class="act-text"><strong>${opsEsc(l.nombre||'Lead')}</strong> · <span class="badge badge-${color||'gray'}">${opsEsc(STATUS_LABEL[l.status]||l.status)}</span></div>
+          <div class="act-time">${relTime(l.updated_at)} · ${opsEsc(PLANS[l.plan]?.label||l.plan||'Sin plan')}</div>
         </div>
       </div>`;
     }).join('');
@@ -421,7 +421,7 @@ function renderPrioridades(items){
   }
   el.innerHTML = items.map(p=>`<div class="pri-item" id="pri-${p.id}">
     <div class="pri-check ${p.completado?'done':''}" onclick="togglePri('${p.id}',${!p.completado})"></div>
-    <span class="pri-titulo ${p.completado?'done-txt':''}">${p.titulo}</span>
+    <span class="pri-titulo ${p.completado?'done-txt':''}">${opsEsc(p.titulo)}</span>
     <button class="pri-del" onclick="deletePri('${p.id}')" title="Eliminar">×</button>
   </div>`).join('');
 }

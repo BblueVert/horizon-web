@@ -131,9 +131,9 @@ function selectDay(ds){
   document.getElementById('dayEvents').innerHTML=events.length
     ? events.map(l=>{const d2=new Date(l.reunion_fecha);return `<div class="evt-item">
         <div class="evt-time">${String(d2.getHours()).padStart(2,'0')}:${String(d2.getMinutes()).padStart(2,'0')}</div>
-        <div class="evt-info"><div class="evt-nombre">${l.nombre||'Sin nombre'}</div>
-          <div class="evt-meta">${PLANS[l.plan]||l.plan||'—'}</div></div>
-        ${l.portal_token?`<a href="/c/${l.portal_token}" target="_blank" class="btn btn-ghost btn-sm">Portal ↗</a>`:''}
+        <div class="evt-info"><div class="evt-nombre">${opsEsc(l.nombre||'Sin nombre')}</div>
+          <div class="evt-meta">${opsEsc(PLANS[l.plan]||l.plan||'—')}</div></div>
+        ${l.portal_token?`<a href="/c/${encodeURIComponent(l.portal_token)}" target="_blank" class="btn btn-ghost btn-sm">Portal ↗</a>`:''}
       </div>`;}).join('')
     : `<div class="ops-empty"><div class="ops-empty-text">Sin sesiones este día</div></div>`;
 }
@@ -144,8 +144,8 @@ function renderUpcoming(){
   document.getElementById('upcomingList').innerHTML=up.length
     ? up.map(l=>{const d=new Date(l.reunion_fecha);return `<div class="evt-item" style="margin-bottom:8px;">
         <div class="evt-time">${d.getDate()}/${d.getMonth()+1}</div>
-        <div class="evt-info"><div class="evt-nombre">${l.nombre||'Sin nombre'}</div>
-          <div class="evt-meta">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${PLANS[l.plan]||l.plan||'—'}</div></div>
+        <div class="evt-info"><div class="evt-nombre">${opsEsc(l.nombre||'Sin nombre')}</div>
+          <div class="evt-meta">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${opsEsc(PLANS[l.plan]||l.plan||'—')}</div></div>
       </div>`;}).join('')
     : `<div class="ops-empty"><div class="ops-empty-text">Sin sesiones próximas</div></div>`;
 }

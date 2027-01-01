@@ -309,7 +309,7 @@ async function loadSessions(){
     const icon=meta.includes('Flow')? '<i class="hz-i" data-i="wave"></i>':meta.includes('Deep')? '<i class="hz-i" data-i="focus"></i>':meta.includes('Descanso')? '<i class="hz-i" data-i="coffee"></i>':'<i class="hz-i" data-i="timer"></i>';
     return `<div class="sess-item">
       <div class="sess-icon">${icon}</div>
-      <div class="sess-body"><div class="sess-task">${task}</div><div class="sess-meta">${meta}</div></div>
+      <div class="sess-body"><div class="sess-task">${opsEsc(task)}</div><div class="sess-meta">${opsEsc(meta)}</div></div>
       <div class="sess-dur">${mins}'</div>
     </div>`;
   }).join('');

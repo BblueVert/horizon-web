@@ -429,7 +429,7 @@ function renderBrief(){
     { label:'Origen',     value: l.origen ? `<span class="info-tag">${ORIGEN_LABELS[l.origen]||l.origen}</span>` : '—' },
     ...(l.reunionFecha ? [{ label:'Diagnóstico', value: fmtReunion(l.reunionFecha) + ' hrs' }] : []),
     { label:'Creado',     value: l.createdAt ? new Date(l.createdAt).toLocaleString('es-CL') : '—' },
-    ...(l.calLink ? [{ label:'Link reunión', value: `<a href="${esc(l.calLink)}" target="_blank">Abrir reunión →</a>` }] : []),
+    ...(l.calLink ? [{ label:'Link reunión', value: `<a href="${opsUrl(l.calLink)}" target="_blank" rel="noopener">Abrir reunión →</a>` }] : []),
   ];
   document.getElementById('perfilGrid').innerHTML = perfilItems.map(i=>
     `<div class="info-item"><div class="info-label">${i.label}</div><div class="info-value">${i.value}</div></div>`

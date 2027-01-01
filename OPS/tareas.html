@@ -225,12 +225,12 @@ function renderCard(t){
   const labelIcons={diseño:'<i class="hz-i" data-i="palette"></i>',dev:'<i class="hz-i" data-i="code"></i>',negocio:'<i class="hz-i" data-i="briefcase"></i>',personal:'<i class="hz-i" data-i="user"></i>',urgente:'<i class="hz-i" data-i="flame"></i>'};
   return `<div class="task-card" id="tc-${t.id}" draggable="true"
     ondragstart="onDragStart(event,'${t.id}')" ondragend="onDragEnd(event)">
-    <div class="task-card-title">${t.titulo}</div>
-    ${t.descripcion?`<div class="task-card-desc">${t.descripcion.substring(0,80)}${t.descripcion.length>80?'…':''}</div>`:''}
+    <div class="task-card-title">${opsEsc(t.titulo)}</div>
+    ${t.descripcion?`<div class="task-card-desc">${opsEsc(t.descripcion.substring(0,80))}${t.descripcion.length>80?'…':''}</div>`:''}
     <div class="task-card-meta">
-      <span class="task-pri ${priClass}">${t.prioridad}</span>
-      ${t.etiqueta?`<span class="task-label">${labelIcons[t.etiqueta]||''} ${t.etiqueta}</span>`:''}
-      ${t.fecha_limite?`<span class="task-date ${isOverdue?'overdue':''}"><i class="hz-i" data-i="calendar"></i> ${t.fecha_limite}</span>`:''}
+      <span class="task-pri ${priClass}">${opsEsc(t.prioridad)}</span>
+      ${t.etiqueta?`<span class="task-label">${labelIcons[t.etiqueta]||''} ${opsEsc(t.etiqueta)}</span>`:''}
+      ${t.fecha_limite?`<span class="task-date ${isOverdue?'overdue':''}"><i class="hz-i" data-i="calendar"></i> ${opsEsc(t.fecha_limite)}</span>`:''}
     </div>
     <div class="task-card-actions">
       <button class="task-action" onclick="editTask('${t.id}')"><i class="hz-i" data-i="pencil"></i> Editar</button>

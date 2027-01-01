@@ -295,7 +295,7 @@ function renderCard(lead){
     <div class="lead-empresa">${esc(lead.empresa||lead.email||'—')}</div>
     ${/^(meta|facebook|instagram|fb|ig)\b/i.test(lead.origen||'')?`<div class="lead-empresa">Anuncio: ${esc(lead.origen)}</div>`:''}
     <div class="lead-meta">
-      ${lead.plan?`<span class="lead-plan-tag">${plan.label||lead.plan}</span>`:''}
+      ${lead.plan?`<span class="lead-plan-tag">${esc(plan.label||lead.plan)}</span>`:''}
       <span class="lead-price-tag">${price}</span>
       ${lead.prioridad==='Alta'?`<span class="badge badge-red" style="font-size:11px;">Alta</span>`:''}
     </div>
@@ -331,7 +331,7 @@ async function loadLeads(){
     document.getElementById('pipelineLoading').style.display='none';
     document.getElementById('kanban').style.display='grid';
   }catch(e){
-    document.getElementById('pipelineLoading').innerHTML=`<span style="color:var(--red);font-family:var(--fm);font-size:12.5px;">Error: ${e.message}</span>`;
+    document.getElementById('pipelineLoading').innerHTML=`<span style="color:var(--red);font-family:var(--fm);font-size:12.5px;">Error: ${esc(e.message)}</span>`;
   }
 }
 
@@ -484,7 +484,7 @@ async function activarProyecto(leadId){
 }
 
 /* ── Acciones contextuales por etapa ── */
-function actionBtn(label,url,color){return `<a href="${esc(url)}" target="_blank" class="action-btn" style="background:${color}20;color:${color};border-color:${color}40;">${label}</a>`;}
+function actionBtn(label,url,color){return `<a href="${opsUrl(url)}" target="_blank" rel="noopener" class="action-btn" style="background:${color}20;color:${color};border-color:${color}40;">${label}</a>`;}
 function waBtn(label,msg,tel){const url=waUrl(tel,msg);return url?actionBtn(label,url,'#25d366'):'';}
 function extraField(field,label,placeholder,val){
   return `<div class="extra-field"><div class="extra-field-lbl">${label}</div>

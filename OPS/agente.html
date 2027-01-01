@@ -284,9 +284,9 @@ function renderChatList(chats){
     const tipoMap={libre:'tipo-libre',proyecto:'tipo-proyecto',lead:'tipo-lead'};
     return `<div class="chat-item${c.id===activeChat?.id?' active':''}" onclick="openChat('${c.id}')">
       <button class="chat-item-del" onclick="event.stopPropagation();deleteChat('${c.id}')">×</button>
-      <div class="chat-item-name">${c.nombre}</div>
-      <div class="chat-item-preview">${preview}</div>
-      <div class="chat-tipo ${tipoMap[c.tipo]||'tipo-libre'}">${c.tipo}</div>
+      <div class="chat-item-name">${opsEsc(c.nombre)}</div>
+      <div class="chat-item-preview">${opsEsc(preview)}</div>
+      <div class="chat-tipo ${tipoMap[c.tipo]||'tipo-libre'}">${opsEsc(c.tipo)}</div>
       <div class="chat-item-date">${new Date(c.updated_at).toLocaleDateString('es-CL',{day:'numeric',month:'short'})}</div>
     </div>`;
   }).join('');
@@ -325,7 +325,7 @@ function renderChatArea(){
   area.innerHTML=`
     <div class="mode-bar">
       <button class="chat-back" onclick="closeChatView()" aria-label="Volver a los chats"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div contenteditable="true" class="chat-area-title" id="chatTitle" onblur="saveTitle(this.textContent)">${activeChat.nombre}</div>
+      <div contenteditable="true" class="chat-area-title" id="chatTitle" onblur="saveTitle(this.textContent)">${opsEsc(activeChat.nombre)}</div>
       <div class="mode-toggle">
         <button class="mode-btn active socio" id="btnSocio" onclick="setModo('socio')"><i class="hz-i" data-i="briefcase"></i> Socio</button>
         <button class="mode-btn tecnico" id="btnTecnico" onclick="setModo('tecnico')"><i class="hz-i" data-i="gear"></i> Técnico</button>
@@ -377,7 +377,7 @@ function renderMessages(msgs){
 
 function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function mdToHtml(s){
-  return String(s||'')
+  return escHtml(s)
     .replace(/```([\s\S]*?)```/g,'<pre><code>$1</code></pre>')
     .replace(/`([^`]+)`/g,'<code>$1</code>')
     .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
