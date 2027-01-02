@@ -38,7 +38,16 @@
       if (!ok) fetch('/api/recorrido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo, keepalive: true }).catch(nada);
     }
   }
-  window.hzRecorrido = function (tipo, detalle) { anotar(tipo, detalle); enviar(); };
+  window.hzRecorrido = function (tipo, detalle) { anotar(tipo, detalle); if (CIERRE[tipo]) contar(CIERRE[tipo]); enviar(); };
+
+  // Eventos de Vercel Analytics (plan Pro). Cada uno cuenta una vez por página, con el rubro y el anuncio de origen.
+  var CIERRE = { agendo: 'Agendó diagnóstico', sin_presupuesto: 'Dejó contacto sin presupuesto', demo_reserva: 'Tomó hora en la demo' };
+  var contados = {};
+  function contar(nombre, datos) {
+    var k = nombre + JSON.stringify(datos || {}); if (contados[k]) return; contados[k] = 1;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('event', { name: nombre, data: Object.assign({ rubro: leer('sessionStorage', 'hz_rubro') || 'general', anuncio: leer('sessionStorage', 'hz_origen') || 'directo' }, datos) });
+  }
 
   // Hitos para que Meta aprenda quién avanza. Solo salen si la persona aceptó el píxel.
   var hitos = {};
@@ -63,7 +72,7 @@
     if (document.visibilityState !== 'visible' || Date.now() - ultimoUso > 60000) return; // pestaña olvidada: no suma
     actual = mirando();
     segundos[actual] = (segundos[actual] || 0) + 1;
-    if (!vistas[actual]) { vistas[actual] = 1; anotar('seccion', actual); if (actual === 'precios') hito('VioPrecios'); }
+    if (!vistas[actual]) { vistas[actual] = 1; anotar('seccion', actual); if (actual === 'precios') { hito('VioPrecios'); contar('Vio precios'); } }
   }, 1000);
   function volcar() { for (var k in segundos) anotar('tiempo', k, segundos[k]); segundos = {}; }
   setInterval(function () { volcar(); enviar(); }, 10000);
@@ -79,8 +88,11 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button, summary'); if (!el || el.closest('#hzAviso')) return;
     var href = el.getAttribute('href') || '', d = el.dataset;
-    if (el.tagName === 'SUMMARY') { if (!el.parentNode.open) anotar('duda', el.textContent.trim()); return; }
-    if (href.indexOf('/demo/') === 0) hito('AbrioDemo');
+    if (el.tagName === 'SUMMARY') { if (!el.parentNode.open) { anotar('duda', el.textContent.trim()); contar('Abrió una duda', { duda: el.textContent.trim().slice(0, 120) }); } return; }
+    var desde = { desde: d.origin || pagina };
+    if (href.indexOf('/demo/') === 0) { hito('AbrioDemo'); contar('Abrió la demo', desde); }
+    else if (/wa\.me\//.test(href)) contar('Tocó WhatsApp', desde);
+    else if (/^\/agendar\b/.test(href)) contar('Tocó agendar', desde);
     anotar('clic', /wa\.me\//.test(href) ? 'whatsapp' : d.origin || (el.matches('.cal-day, [data-f]') ? 'elegir-dia' : el.matches('.slot, [data-h]') ? 'elegir-hora'
       : d.reservar ? 'reservar' : d.prod ? 'ver-producto' : el.id || el.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) || el.getAttribute('aria-label')));
   }, true);
@@ -96,17 +108,17 @@
     var c = e.target;
     if (c.type === 'radio' && c.closest('#stepQ')) return anotar('respuesta', c.name + ': ' + c.value.replace('<', 'menos de '));
     if (c.type === 'range' && c.closest('#calculadora')) {
-      clearTimeout(tCalc); hito('UsoCalculadora');
+      clearTimeout(tCalc); hito('UsoCalculadora'); contar('Usó la calculadora');
       tCalc = setTimeout(function () { anotar('calculadora', ['cQ', 'cP', 'cT'].map(function (i) { return document.getElementById(i).value; }).join('|')); }, 1200);
     }
   });
   if (window.MutationObserver) document.querySelectorAll('.status').forEach(function (s) {
-    new MutationObserver(function () { if (s.classList.contains('error') && s.textContent) anotar('error', s.textContent); }).observe(s, { childList: true });
+    new MutationObserver(function () { if (s.classList.contains('error') && s.textContent) { anotar('error', s.textContent); contar('Error al agendar'); } }).observe(s, { childList: true });
   });
 
   // ── Entrada ──
   anotar('vista', (function () { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { return ''; } })(), Math.round(performance.now()));
   if (document.documentElement.dataset.rubro) anotar('rubro', document.documentElement.dataset.rubro); // versión que mostró la portada según el anuncio
-  if (pagina === '/agendar') hito('EmpezoAgendar');
+  if (pagina === '/agendar') { hito('EmpezoAgendar'); contar('Entró a agendar'); }
   enviar();
 })();
