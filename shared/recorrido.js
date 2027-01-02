@@ -95,7 +95,7 @@
 
   // ── Toques ──
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('a, button, summary'); if (!el || el.closest('#hzAviso')) return;
+    var el = e.target.closest && e.target.closest('a, button, summary'); if (!el) return;
     var href = el.getAttribute('href') || '', d = el.dataset;
     if (el.tagName === 'SUMMARY') { if (!el.parentNode.open) { anotar('duda', el.textContent.trim()); contar('Abrió una duda', { duda: el.textContent.trim().slice(0, 120) }); } return; }
     var desde = { desde: d.origin || pagina };

@@ -3,16 +3,18 @@
  *
  * - Origen: guarda en la sesión qué anuncio trajo a la persona (utm_*), para que
  *   /agendar lo mande con el lead. No sale del sitio: queda en OPS (leads.origen).
- * - Píxel: carga solo si hay PIXEL_ID, estamos en producción y la persona aceptó.
+ * - Píxel: carga siempre en producción, sin aviso. No carga si la persona lo apagó en /privacidad
+ *   ni en los equipos del equipo HORIZON (OPS les deja hz_recorrido = 'no').
  *
- * Solo en la landing, /agendar y /privacidad. NO incluirlo en /c/ (portal), /recursos,
- * /booking-confirm ni OPS: sus URL pueden llevar tokens o emails y el píxel las envía a Meta.
+ * Va en las páginas públicas. NO incluirlo en /c/ (portal), /visita, /reunion, /booking-confirm,
+ * /pago-demo, /terreno/radiografia ni OPS: sus URL pueden llevar tokens o emails y el píxel las envía a Meta.
+ * En /recursos no mide los resultados (/recursos/r/<token>).
  */
 (function () {
   'use strict';
 
   // Identificador del conjunto de datos en Meta (Administrador de eventos). Es público.
-  // Vacío = no se carga nada de Meta ni se muestra el aviso.
+  // Vacío = no se carga nada de Meta.
   var PIXEL_ID = '951374770950769';
 
   var HOSTS = ['horizonweb.cl', 'www.horizonweb.cl'];
@@ -35,58 +37,45 @@
 
   // ── Píxel ──
   var cargado = false;
+  function urlSegura() { // el píxel manda la URL completa: nunca con tokens ni datos de contacto
+    return !/^\/(c|recursos\/r)\//.test(location.pathname) && !/@|%40|[?&](r|t|token|email|correo|tel|telefono|nombre|name|phone)=/i.test(location.search);
+  }
   function cargar() {
-    if (!activo || cargado) return;
+    if (!activo || cargado || !urlSegura()) return;
     cargado = true;
     var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     var s = document.createElement('script');
     s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(s);
+    window.fbq.disablePushState = true; // no reportar solo los cambios de URL
     window.fbq('set', 'autoConfig', false, PIXEL_ID); // sin leer botones ni formularios por su cuenta
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
   }
 
-  // ── Permiso ──
-  function decidir(v) {
-    guardar('localStorage', K_PERMISO, v);
-    var a = document.getElementById('hzAviso'); if (a) a.remove();
-    if (v === 'si') cargar();
-    else {
-      ['_fbp', '_fbc'].forEach(function (c) {
-        document.cookie = c + '=; Max-Age=0; path=/';
-        document.cookie = c + '=; Max-Age=0; path=/; domain=.horizonweb.cl';
-      });
-      if (cargado) location.reload(); // retiró el permiso: la página vuelve sin el píxel
-    }
-  }
-  function aviso() {
-    if (!activo || document.getElementById('hzAviso')) return;
-    var css = document.createElement('style');
-    css.textContent = '#hzAviso{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:460px;padding:18px;border-radius:18px;background:#fff;color:#1A1626;border:1px solid #E6DACB;box-shadow:0 24px 48px -20px rgba(26,22,38,.4);font-size:15px;line-height:1.5}' +
-      '#hzAviso a{color:inherit;text-decoration:underline}#hzAviso div{display:flex;gap:10px;margin-top:14px}' +
-      '#hzAviso button{flex:1;min-height:44px;border-radius:12px;border:1px solid #1A1626;background:#fff;color:#1A1626;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}';
-    document.head.appendChild(css);
-    var a = document.createElement('section');
-    a.id = 'hzAviso'; a.setAttribute('aria-label', 'Permiso de medición');
-    a.innerHTML = '<p>¿Nos dejas medir tu visita con Meta? Sirve para saber qué anuncios funcionan. El sitio anda igual si dices que no. <a href="/privacidad">Ver detalle</a></p>' +
-      '<div><button type="button" data-v="no">No, gracias</button><button type="button" data-v="si">Sí, acepto</button></div>';
-    a.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) decidir(b.dataset.v); });
-    document.body.appendChild(a);
+  // ── Decisión de la persona (botón en /privacidad) ──
+  function apagado() { return leer('localStorage', K_PERMISO) === 'no'; }
+  function cambiar() {
+    if (apagado()) { guardar('localStorage', K_PERMISO, ''); cargar(); return; }
+    guardar('localStorage', K_PERMISO, 'no');
+    ['_fbp', '_fbc'].forEach(function (c) {
+      document.cookie = c + '=; Max-Age=0; path=/';
+      document.cookie = c + '=; Max-Age=0; path=/; domain=.horizonweb.cl';
+    });
+    if (cargado) location.reload(); // la página vuelve sin el píxel
   }
 
   window.hzMedir = {
     origen: function () { return origen; },
-    evento: function (nombre, datos) { if (cargado) window.fbq('track', nombre, datos || {}); },
-    hito: function (nombre) { if (cargado) window.fbq('trackCustom', nombre); },
-    cambiarPermiso: aviso,
+    evento: function (nombre, datos) { if (cargado && urlSegura()) window.fbq('track', nombre, datos || {}); },
+    hito: function (nombre) { if (cargado && urlSegura()) window.fbq('trackCustom', nombre); },
+    cambiarPermiso: cambiar,
+    apagado: apagado,
     activo: activo
   };
 
-  var permiso = leer('localStorage', K_PERMISO);
-  if (permiso === 'si') cargar();
-  else if (permiso !== 'no') aviso();
+  if (!apagado() && leer('localStorage', 'hz_recorrido') !== 'no') cargar();
 
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('a[href^="https://wa.me/"]')) window.hzMedir.evento('Contact');
