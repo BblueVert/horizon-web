@@ -2,6 +2,7 @@
 
 // Recorrido de las visitas en la web.
 //   POST /api/recorrido → la web manda lo que pasó en la visita (shared/recorrido.js). Público y anónimo.
+//   GET  /api/recorrido?cuota=1 → { contar } dice si la web puede seguir mandando eventos a Vercel este mes. Público.
 //   GET  /api/recorrido?dias=30&origen=… → resumen para /ops/recorrido. Solo con sesión OPS.
 // web_eventos no tiene policies (migración 016): se usa service role. No se guarda la IP.
 
@@ -13,6 +14,11 @@ const TIPOS = ['vista', 'seccion', 'tiempo', 'salida', 'clic', 'duda', 'rubro', 
 const EQUIPOS = ['celular', 'tablet', 'computador'];
 const HOSTS = ['https://horizonweb.cl', 'https://www.horizonweb.cl'];
 const BOTS = /bot|crawl|spider|facebookexternalhit|preview|lighthouse|headless/i;
+
+// Tope mensual de los eventos propios de Vercel Analytics (US$0,03 cada 1.000). Cuenta de más a propósito:
+// suma todo lo que se anota aquí, que siempre es más de lo que va a Vercel.
+const TOPE_VERCEL = 100_000;
+const CUENTAN = ['vista', 'seccion', 'clic', 'duda', 'calculadora', 'error', 'demo_reserva', 'sin_presupuesto', 'agendo'];
 
 // Por si un texto trae un correo o un teléfono: se borra antes de guardar.
 function limpio(v, max) {
@@ -50,6 +56,19 @@ module.exports = async function handler(req, res) {
 
   if (req.method !== 'GET') return res.status(405).json({ error: 'Método no permitido' });
   if (rateLimit('recg:' + getIp(req), 60_000, 60)) return res.status(429).json({ error: 'Demasiadas solicitudes' });
+  if (req.query && req.query.cuota) {
+    if (!SB_URL || !SB_KEY) return res.status(200).json({ contar: false });
+    try {
+      const mes = new Date().toISOString().slice(0, 7) + '-01T00:00:00Z';
+      // Si existe la fila número TOPE_VERCEL del mes, se llegó al tope.
+      const r = await httpsRequest('GET', `${SB_URL}/rest/v1/web_eventos?select=id&created_at=gte.${mes}&tipo=in.(${CUENTAN.join(',')})&order=id&offset=${TOPE_VERCEL - 1}&limit=1`, sb);
+      // PostgREST responde 200 con [] o 416 cuando el offset pasa del total: las dos significan que falta.
+      const filas = r.status === 200 ? JSON.parse(r.body) : r.status === 416 ? [] : null;
+      if (!filas) { console.error('[recorrido] cuota', r.status, r.body); return res.status(200).json({ contar: false }); }
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600');
+      return res.status(200).json({ contar: filas.length === 0 });
+    } catch (err) { console.error('[recorrido] cuota', err.message); return res.status(200).json({ contar: false }); }
+  }
   if (!await opsAuth(req)) return res.status(401).json({ error: 'No autorizado' });
   if (!SB_URL || !SB_KEY) return res.status(503).json({ error: 'Supabase no configurado' });
   try {

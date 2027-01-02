@@ -42,11 +42,20 @@
 
   // Eventos de Vercel Analytics (plan Pro). Cada uno cuenta una vez por página, con el rubro y el anuncio de origen.
   var CIERRE = { agendo: 'Agendó diagnóstico', sin_presupuesto: 'Dejó contacto sin presupuesto', demo_reserva: 'Tomó hora en la demo' };
-  var contados = {};
+  // Antes de mandar el primero pregunta si queda cupo este mes (tope en api/recorrido.js). Sin un sí claro, no manda nada.
+  var contados = {}, espera = [], cupo = leer('sessionStorage', 'hz_cupo');
+  function resolver(v) { cupo = v; espera.splice(0).forEach(function (e) { if (v === 'si') mandar(e); }); }
+  if (!cupo) fetch('/api/recorrido?cuota=1').then(function (r) { return r.json(); })
+    .then(function (d) { var v = d.contar === true ? 'si' : 'no'; guardar('sessionStorage', 'hz_cupo', v); resolver(v); })
+    .catch(function () { resolver('no'); });
+  function mandar(e) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('event', e);
+  }
   function contar(nombre, datos) {
     var k = nombre + JSON.stringify(datos || {}); if (contados[k]) return; contados[k] = 1;
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    window.va('event', { name: nombre, data: Object.assign({ rubro: leer('sessionStorage', 'hz_rubro') || 'general', anuncio: leer('sessionStorage', 'hz_origen') || 'directo' }, datos) });
+    var e = { name: nombre, data: Object.assign({ rubro: leer('sessionStorage', 'hz_rubro') || 'general', anuncio: leer('sessionStorage', 'hz_origen') || 'directo' }, datos) };
+    if (cupo === 'si') mandar(e); else if (!cupo) espera.push(e);
   }
 
   // Hitos para que Meta aprenda quién avanza. Solo salen si la persona aceptó el píxel.
