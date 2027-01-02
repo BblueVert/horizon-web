@@ -204,12 +204,12 @@ function renderOKR(o){
     <div class="okr-header">
       <div class="okr-cat-dot" style="background:${color};box-shadow:0 0 8px ${color}44;"></div>
       <div style="flex:1;">
-        <div class="okr-titulo">${o.titulo}</div>
-        ${o.descripcion?`<div class="okr-desc">${o.descripcion.split('|')[0]}</div>`:''}
+        <div class="okr-titulo">${opsEsc(o.titulo)}</div>
+        ${o.descripcion?`<div class="okr-desc">${opsEsc(o.descripcion.split('|')[0])}</div>`:''}
         <div class="okr-meta">
-          <span class="badge" style="background:${color}18;color:${color};border:1px solid ${color}33;">${icon} ${o.categoria}</span>
-          ${pLabel?`<span class="badge badge-gray">${pLabel}</span>`:''}
-          ${o.fecha_limite?`<span class="badge badge-yellow"><i class="hz-i" data-i="calendar"></i> ${o.fecha_limite}</span>`:''}
+          <span class="badge" style="background:${color}18;color:${color};border:1px solid ${color}33;">${icon} ${opsEsc(o.categoria)}</span>
+          ${pLabel?`<span class="badge badge-gray">${opsEsc(pLabel)}</span>`:''}
+          ${o.fecha_limite?`<span class="badge badge-yellow"><i class="hz-i" data-i="calendar"></i> ${opsEsc(o.fecha_limite)}</span>`:''}
         </div>
       </div>
       <div style="text-align:right;flex-shrink:0;">
@@ -227,7 +227,7 @@ function renderOKR(o){
     ${krs.length?`<div class="krs-label" style="margin-top:14px;">Resultados Clave</div>
     <div>${krs.map((kr,i)=>`<div class="kr-item">
       <div class="kr-check ${kr.done?'done':''}" onclick="toggleKR('${o.id}',${i})"></div>
-      <span class="kr-text ${kr.done?'done-txt':''}">${kr.texto}</span>
+      <span class="kr-text ${kr.done?'done-txt':''}">${opsEsc(kr.texto)}</span>
       <button class="kr-del" onclick="deleteKR('${o.id}',${i})">×</button>
     </div>`).join('')}</div>`:'<div style="font-size:12px;color:var(--text3);padding:8px 0;">Sin resultados clave aún.</div>'}
 
@@ -286,7 +286,7 @@ let newKrsList=[];
 function openNew(){ editId=null; newKrsList=[]; document.getElementById('objTitulo').value=''; document.getElementById('objDesc').value=''; document.getElementById('objFecha').value=''; renderNewKrs(); document.getElementById('objModal').classList.add('open'); setTimeout(()=>document.getElementById('objTitulo').focus(),100); }
 function editObj(id){ const o=allObjs.find(x=>x.id===id); if(!o)return; editId=id; newKrsList=Array.isArray(o.hooks_respuestas)?[...o.hooks_respuestas]:[]; document.getElementById('objTitulo').value=o.titulo; document.getElementById('objDesc').value=(o.descripcion||'').split('|')[0]; document.getElementById('objCat').value=o.categoria||'negocio'; document.getElementById('objFecha').value=o.fecha_limite||''; renderNewKrs(); document.getElementById('objModal').classList.add('open'); }
 function closeModal(){ document.getElementById('objModal').classList.remove('open'); }
-function renderNewKrs(){ document.getElementById('newKrsList').innerHTML=newKrsList.map((kr,i)=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><span style="flex:1;font-size:12px;color:var(--text2);">→ ${typeof kr==='string'?kr:kr.texto}</span><button onclick="newKrsList.splice(${i},1);renderNewKrs();" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;">×</button></div>`).join('');}
+function renderNewKrs(){ document.getElementById('newKrsList').innerHTML=newKrsList.map((kr,i)=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;"><span style="flex:1;font-size:12px;color:var(--text2);">→ ${opsEsc(typeof kr==='string'?kr:kr.texto)}</span><button onclick="newKrsList.splice(${i},1);renderNewKrs();" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;">×</button></div>`).join('');}
 function addNewKr(){ const input=document.getElementById('newKrInput'); const t=input.value.trim(); if(!t)return; newKrsList.push({texto:t,done:false}); input.value=''; renderNewKrs(); }
 async function saveObj(){
   const titulo=document.getElementById('objTitulo').value.trim(); if(!titulo){alert('Agrega un título.');return;}

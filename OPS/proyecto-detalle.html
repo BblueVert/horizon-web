@@ -449,7 +449,7 @@ async function loadFeed(){
     const st = e.milestone_id && stages.find(s => s.id === e.milestone_id);
     return `<div class="feed-item"><div class="fi-ic ${kind}">${ic(i)}</div><div style="min-width:0">
       <div class="fi-t">${t}${st ? `<small>${esc(st.nombre)}</small>` : ''}${e.autor === 'cliente' ? '<small>por el cliente</small>' : ''}</div>
-      ${e.contenido ? `<div class="fi-d">${esc(e.contenido)}</div>` : ''}<div class="fi-time">${fmt(e.created_at)}${e.url ? ` · <a href="${esc(e.url)}" target="_blank" rel="noopener">ver</a>` : ''}</div></div>
+      ${e.contenido ? `<div class="fi-d">${esc(e.contenido)}</div>` : ''}<div class="fi-time">${fmt(e.created_at)}${e.url ? ` · <a href="${opsUrl(e.url)}" target="_blank" rel="noopener">ver</a>` : ''}</div></div>
       ${e.autor !== 'cliente' ? `<button class="icon-btn danger" data-del-ev="${e.id}" aria-label="Quitar del portal">${ic('trash')}</button>` : '<span></span>'}</div>`;
   }).join('') || '<div class="ops-empty"><div class="ops-empty-text">Todavía no hay publicaciones</div></div>';
 }
@@ -766,7 +766,7 @@ function fillSettings(){
   $('bSoft').value = $('bSoftTxt').value = b.color_suave || '#ebe5dc';
   $('pDesc').value = P.descripcion || ''; $('catOn').checked = !!P.catalog_enabled; $('ghRepo').value = P.github_repo || '';
   $('cliEmail').value = lead.email || '';
-  $('docs').innerHTML = DOCS.map(([k, l]) => `<div class="ops-field"><label class="ops-label" for="doc-${k}">${l}</label><div class="row" style="flex-wrap:nowrap"><input class="ops-input" type="url" id="doc-${k}" value="${esc(lead[k] || '')}" placeholder="https://…">${lead[k] ? `<a class="icon-btn" href="${esc(lead[k])}" target="_blank" rel="noopener" aria-label="Abrir">${ic('external')}</a>` : ''}</div></div>`).join('');
+  $('docs').innerHTML = DOCS.map(([k, l]) => `<div class="ops-field"><label class="ops-label" for="doc-${k}">${l}</label><div class="row" style="flex-wrap:nowrap"><input class="ops-input" type="url" id="doc-${k}" value="${esc(lead[k] || '')}" placeholder="https://…">${lead[k] ? `<a class="icon-btn" href="${opsUrl(lead[k])}" target="_blank" rel="noopener" aria-label="Abrir">${ic('external')}</a>` : ''}</div></div>`).join('');
   $('notas').value = lead.session_notas || '';
 }
 [['bColor','bColorTxt'],['bSoft','bSoftTxt']].forEach(([c, t]) => {

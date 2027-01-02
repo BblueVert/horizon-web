@@ -422,14 +422,14 @@ function renderBrief(){
 
   // PERFIL
   const perfilItems = [
-    { label:'Nombre',     value: l.nombre||'—' },
-    { label:'Empresa / Negocio', value: l.empresa||'—' },
+    { label:'Nombre',     value: esc(l.nombre||'—') },
+    { label:'Empresa / Negocio', value: esc(l.empresa||'—') },
     { label:'Email',      value: l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : '—' },
     { label:'Teléfono',   value: l.telefono ? `<a href="https://wa.me/${String(l.telefono).replace(/\D/g,'')}" target="_blank">+${esc(l.telefono)}</a>` : '—' },
-    { label:'Origen',     value: l.origen ? `<span class="info-tag">${ORIGEN_LABELS[l.origen]||l.origen}</span>` : '—' },
+    { label:'Origen',     value: l.origen ? `<span class="info-tag">${esc(ORIGEN_LABELS[l.origen]||l.origen)}</span>` : '—' },
     ...(l.reunionFecha ? [{ label:'Diagnóstico', value: fmtReunion(l.reunionFecha) + ' hrs' }] : []),
     { label:'Creado',     value: l.createdAt ? new Date(l.createdAt).toLocaleString('es-CL') : '—' },
-    ...(l.calLink ? [{ label:'Link reunión', value: `<a href="${esc(l.calLink)}" target="_blank">Abrir reunión →</a>` }] : []),
+    ...(l.calLink ? [{ label:'Link reunión', value: `<a href="${opsUrl(l.calLink)}" target="_blank" rel="noopener">Abrir reunión →</a>` }] : []),
   ];
   document.getElementById('perfilGrid').innerHTML = perfilItems.map(i=>
     `<div class="info-item"><div class="info-label">${i.label}</div><div class="info-value">${i.value}</div></div>`

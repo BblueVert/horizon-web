@@ -152,14 +152,14 @@ function renderCard(l){
   const isActivo=l.status==='activo';
   return `<div class="lead-card" id="card-${l.id}">
     <div class="lead-card-header" onclick="toggleCard('${l.id}')">
-      <div class="lead-avatar" style="background:linear-gradient(135deg,${plan.color},${plan.color}88)">${initials}</div>
+      <div class="lead-avatar" style="background:linear-gradient(135deg,${plan.color},${plan.color}88)">${opsEsc(initials)}</div>
       <div class="lead-info">
-        <div class="lead-name">${l.nombre||'Sin nombre'}</div>
-        <div class="lead-empresa">${l.empresa||l.email||'—'}</div>
+        <div class="lead-name">${opsEsc(l.nombre||'Sin nombre')}</div>
+        <div class="lead-empresa">${opsEsc(l.empresa||l.email||'—')}</div>
         <div class="lead-badges">
           <span class="badge ${isActivo?'badge-green s-activo':'badge-orange s-arranque'}">${isActivo?'Activo':'Arranque'}</span>
-          <span class="badge badge-gray">${plan.label}</span>
-          ${l.telefono?`<span style="font-family:var(--fm);font-size:12px;color:var(--text3);">${l.telefono}</span>`:''}
+          <span class="badge badge-gray">${opsEsc(plan.label)}</span>
+          ${l.telefono?`<span style="font-family:var(--fm);font-size:12px;color:var(--text3);">${opsEsc(l.telefono)}</span>`:''}
         </div>
       </div>
       <div style="flex-shrink:0;text-align:right;">
@@ -173,16 +173,16 @@ function renderCard(l){
     </div>
     <div class="lead-body" id="body-${l.id}">
       <div class="lead-grid">
-        <div class="lead-field"><div class="lead-field-label">Email</div><div class="lead-field-val">${l.email||'—'}</div></div>
-        <div class="lead-field"><div class="lead-field-label">Canal</div><div class="lead-field-val">${l.canal||'—'}</div></div>
-        <div class="lead-field"><div class="lead-field-label">Prioridad</div><div class="lead-field-val">${l.prioridad||'Media'}</div></div>
+        <div class="lead-field"><div class="lead-field-label">Email</div><div class="lead-field-val">${opsEsc(l.email||'—')}</div></div>
+        <div class="lead-field"><div class="lead-field-label">Canal</div><div class="lead-field-val">${opsEsc(l.canal||'—')}</div></div>
+        <div class="lead-field"><div class="lead-field-label">Prioridad</div><div class="lead-field-val">${opsEsc(l.prioridad||'Media')}</div></div>
       </div>
-      ${l.nota?`<div style="margin-top:12px;font-size:12px;color:var(--text2);background:var(--card2);border-radius:7px;padding:10px 12px;border-left:2px solid var(--h1);">${l.nota}</div>`:''}
+      ${l.nota?`<div style="margin-top:12px;font-size:12px;color:var(--text2);background:var(--card2);border-radius:7px;padding:10px 12px;border-left:2px solid var(--h1);">${opsEsc(l.nota)}</div>`:''}
       ${mrr>0?`<div class="retainer-info"><div class="retainer-icon"><i class="hz-i" data-i="coin"></i></div><div class="retainer-text">Retainer activo: <strong>$${mrr.toLocaleString('es-CL')} CLP/mes</strong><br>Anualizado: <strong>$${(mrr*12).toLocaleString('es-CL')} CLP/año</strong></div></div>`:''}
       <div class="lead-actions-row">
-        ${l.portal_token?`<a href="/c/${l.portal_token}" target="_blank" class="btn btn-ghost btn-sm">Portal del cliente ↗</a>`:''}
+        ${l.portal_token?`<a href="/c/${encodeURIComponent(l.portal_token)}" target="_blank" class="btn btn-ghost btn-sm">Portal del cliente ↗</a>`:''}
         <a href="/ops/pipeline" class="btn btn-ghost btn-sm">Ver en CRM →</a>
-        ${l.cal_link?`<a href="${l.cal_link}" target="_blank" class="btn btn-ghost btn-sm">Meet ↗</a>`:''}
+        ${l.cal_link?`<a href="${opsUrl(l.cal_link)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Meet ↗</a>`:''}
         ${l.status==='arranque'?`<button class="btn btn-primary btn-sm" onclick="activarProyecto('${l.id}')">▶ Activar Proyecto</button>`:''}
       </div>
     </div>
